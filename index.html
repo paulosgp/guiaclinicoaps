@@ -337,9 +337,52 @@ function applyManifest(m, fromNetwork){
 }
 function entrarApp(){
   state={view:'home'}; initApp();
+  abrirPeloEndereco();
   if(onlineEnabled()) trySync(true);
   pingAcesso();
 }
+// Abrir direto num assunto pelo endereço (07/12/2026): o Planifica mostra o Guia dentro dele e, da ficha do paciente,
+// já abre no assunto da linha de cuidado (pré-natal, puericultura...). Só o ASSUNTO vai no endereço, nunca dado de
+// paciente. Formatos: #sec=rotina&cat=Pré-Natal · #ver=<id do registro> · #busca=<termo> · #tela=triagem|assistente|hidratacao.
+// O que não for reconhecido abre a página inicial, como sempre.
+var TELAS_PELO_ENDERECO=['triagem','assistente','hidratacao'];
+function estadoDoEndereco(h){
+  h=String(h||'').replace(/^#/,''); if(!h) return null;
+  var p={};
+  h.split('&').forEach(function(par){
+    var i=par.indexOf('='); if(i<=0) return;
+    var v=par.slice(i+1);
+    try{ v=decodeURIComponent(v.replace(/\+/g,' ')); }catch(e){ return; }
+    p[par.slice(0,i)]=v;
+  });
+  if(p.ver && Object.prototype.hasOwnProperty.call(byId,p.ver)) return {view:'detail',arg:p.ver};
+  if(p.sec==='espontanea' || p.sec==='rotina'){
+    var cat=null;
+    if(p.cat) catsOf(p.sec).forEach(function(c){ if(c[0]===p.cat) cat=c[0]; });
+    return {view:'sec',arg:p.sec,cat:cat};
+  }
+  if(p.busca && p.busca.trim().length>=2) return {view:'search',q:p.busca.trim().slice(0,80)};
+  if(p.tela && TELAS_PELO_ENDERECO.indexOf(p.tela)>=0) return {view:p.tela};
+  return null;
+}
+function abrirPeloEndereco(){
+  var s=estadoDoEndereco(window.location && window.location.hash);
+  if(!s) return false;
+  state=s;
+  var qi=document.getElementById('q'), cl=document.getElementById('clr');
+  if(qi) qi.value = s.view==='search' ? s.q : '';
+  if(cl) cl.style.display = s.view==='search' ? 'block' : 'none';
+  render(); window.scrollTo(0,0);
+  if(s.view==='sec' && s.cat){
+    var idx=-1; catsOf(s.arg).forEach(function(c,i){ if(c[0]===s.cat) idx=i; });
+    var el=idx>=0 ? document.getElementById('cat-'+idx) : null;
+    // o cabeçalho é fixo (sticky): desconta a altura dele, senão o título da categoria fica escondido atrás.
+    if(el && el.getBoundingClientRect){ var hd=document.querySelector('header'); window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + (window.scrollY||0) - (hd?hd.offsetHeight:0) - 8)); }
+  }
+  return true;
+}
+// O Planifica troca só o "#..." quando a pessoa abre outro assunto com o Guia já aberto: o app não recarrega.
+if(window.addEventListener) window.addEventListener('hashchange', function(){ if(ALLOWED) abrirPeloEndereco(); });
 // Contagem anônima de acessos: 1 ping por sessão de navegador (não por reload),
 // usando um ID aleatório salvo no aparelho (não identifica a pessoa). Só roda se
 // houver internet no momento; falha calada se não houver — o app nunca trava por isso.
