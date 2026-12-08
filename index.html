@@ -238,6 +238,13 @@
   .hid-grid span{font-size:12px;color:var(--muted)}
   .hid-txt{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fbfcfd;margin:6px 0}
   .detcalc{margin:10px 0 4px}
+  .tile.calc{border-left:5px solid #6d28d9}
+  .calc-cls{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--teal-d)}
+  .calc-cls.atencao{color:#9a3412;border-color:#fdba74;background:#fff7ed}
+  .calc-faixas{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+  .calc-faixas td{border-top:1px solid var(--line);padding:5px 6px}
+  .calc-faixas tr.aqui td{background:var(--teal-l);font-weight:700}
+  .calc-linha{display:flex;gap:8px} .calc-linha>div{flex:1}
   .medrow{border:1px solid var(--line);border-radius:9px;padding:9px;margin:7px 0;background:#fbfcfd}
   .medrow input,.medrow select{margin-top:4px}
   .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
@@ -343,9 +350,10 @@ function entrarApp(){
 }
 // Abrir direto num assunto pelo endereço (07/12/2026): o Planifica mostra o Guia dentro dele e, da ficha do paciente,
 // já abre no assunto da linha de cuidado (pré-natal, puericultura...). Só o ASSUNTO vai no endereço, nunca dado de
-// paciente. Formatos: #sec=rotina&cat=Pré-Natal · #ver=<id do registro> · #busca=<termo> · #tela=triagem|assistente|hidratacao.
+// paciente. Formatos: #sec=rotina&cat=Pré-Natal · #ver=<id do registro> · #busca=<termo> ·
+// #tela=triagem|assistente|hidratacao|calculadoras · #calc=imc|ig (uma calculadora já aberta).
 // O que não for reconhecido abre a página inicial, como sempre.
-var TELAS_PELO_ENDERECO=['triagem','assistente','hidratacao'];
+var TELAS_PELO_ENDERECO=['triagem','assistente','hidratacao','calculadoras'];
 function estadoDoEndereco(h){
   h=String(h||'').replace(/^#/,''); if(!h) return null;
   var p={};
@@ -362,6 +370,7 @@ function estadoDoEndereco(h){
     return {view:'sec',arg:p.sec,cat:cat};
   }
   if(p.busca && p.busca.trim().length>=2) return {view:'search',q:p.busca.trim().slice(0,80)};
+  if(p.calc && calcDoId(p.calc) && calcDoId(p.calc).propria) return {view:'calculadoras',arg:p.calc};
   if(p.tela && TELAS_PELO_ENDERECO.indexOf(p.tela)>=0) return {view:p.tela};
   return null;
 }
@@ -660,6 +669,7 @@ function render(){
   else if(v==='triagem') app.innerHTML=triagemHTML();
   else if(v==='assistente') app.innerHTML=assistenteHTML();
   else if(v==='hidratacao') app.innerHTML=hidratacaoHTML();
+  else if(v==='calculadoras') app.innerHTML=calculadorasHTML();
   else if(v==='legenda') app.innerHTML=legendaHTML();
   else if(v==='editor') app.innerHTML=editorHTML();
   else if(v==='legal') app.innerHTML=legalHTML(state.arg);
@@ -719,6 +729,7 @@ function homeHTML(){
     '<div class="tile full tri" onclick="go(\'triagem\')"><div class="emo">&#128682;</div><div><h3>Triagem — Classificação de Risco</h3><p>Vermelho &middot; Amarelo &middot; Verde &middot; Azul</p></div></div>'+
     '<div class="tile ia full" onclick="go(\'assistente\')"><div class="emo">&#128269;</div><div><h3>Assistente de Caso</h3><p>Descreva o caso &rarr; condições prováveis com conduta consolidada (offline)</p></div></div>'+
     '<div class="tile hid full" onclick="go(\'hidratacao\')"><div class="emo">&#129380;</div><div><h3>Calculadora de hidratação — dengue</h3><p>Volume de líquidos por dia pelo peso (adulto e criança), com SRO e líquidos caseiros</p></div></div>'+
+    '<div class="tile calc full" onclick="go(\'calculadoras\')"><div class="emo">&#129518;</div><div><h3>Calculadoras</h3><p>IMC &middot; idade gestacional e data provável do parto</p></div></div>'+
     editorTile+
   '</div>'+
   '<div class="quick">'+
@@ -783,6 +794,8 @@ function detailHTML(r){
   // Cabeçalho: título + etiquetas
   h+='<div class="dethead"><h2>'+esc(r.titulo)+'</h2></div>';
   if(r.id==='dengue-grupo-a'||r.id==='dengue-grupo-b') h+='<div class="detcalc"><button class="btn" onclick="go(\'hidratacao\',\''+r.id+'\')">&#129380; Calcular a hidratação pelo peso</button></div>';
+  var calcBotoes=(CALC_NOS_REGISTROS[r.id]||[]).map(function(cid){ var c=calcDoId(cid); return c?'<button class="btn" onclick="abrirCalc(\''+cid+'\',\''+r.id+'\')">'+c.emo+' '+esc(c.botao)+'</button>':''; }).join(' ');
+  if(calcBotoes) h+='<div class="detcalc">'+calcBotoes+'</div>';
   h+='<div class="badges">';
   h+='<span class="badge">'+(r.secao==='espontanea'?'Demanda Espontânea':'Consulta de Rotina')+'</span>';
   if(r.categoria) h+='<span class="badge">'+esc(r.categoria)+'</span>';
@@ -1168,6 +1181,236 @@ function hidratacaoCalcular(){
     '<li>Anotar o volume ingerido no cartão da dengue.</li>'+
     '<li>Voltar na hora se houver dor abdominal forte e contínua, vômitos persistentes, sangramento, tontura ou queda de pressão ao levantar, fraqueza intensa, falta de ar, sonolência ou irritação.</li>'+
     '<li>Não tomar AAS, anti-inflamatórios nem corticoide.</li></ul></div>';
+  out.innerHTML=h;
+}
+
+// ===== Calculadoras: IMC e idade gestacional/DPP (08/12/2026) =====
+// Tela 'calculadoras': sem arg, a lista; com arg ('imc' ou 'ig'), a calculadora. state.de = o registro de onde veio.
+// IMC: pontos de corte do SISVAN (adulto, OMS: 18,5/25/30; idoso, Lipschitz 1994: até 22 baixo peso, mais de 22 e
+// menos de 27 adequado, 27 ou mais sobrepeso), com os graus de obesidade da OMS; classifica o valor ARREDONDADO a uma
+// casa (o que a tela mostra). Gestante e menor de 20 anos não se classificam por faixa fixa: o app manda à curva.
+// IG/DPP: IG = dias desde a DUM / 7; DPP = DUM + 280 dias (40 semanas), como a Segunda Opinião Formativa da BVS APS,
+// com base no CAB 32. Pela USG: IG no exame + dias desde o exame. Tudo na tela, sem gravar nada.
+var CALCULADORAS=[
+  {id:'imc', emo:'&#9878;&#65039;', titulo:'IMC — índice de massa corporal', desc:'Peso e altura: o IMC e a faixa do SISVAN para o adulto e a pessoa idosa', botao:'Calcular o IMC', propria:true},
+  {id:'ig', emo:'&#129328;', titulo:'Idade gestacional e data provável do parto', desc:'Pela DUM ou pela ultrassonografia: semanas, trimestre e DPP', botao:'Calcular a IG e a DPP', propria:true},
+  {id:'hidratacao', emo:'&#129380;', titulo:'Hidratação oral na dengue', desc:'Volume de líquidos por dia pelo peso, com SRO e líquidos caseiros', botao:'Calcular a hidratação'}
+];
+// Registros que ganham o botão da calculadora (o _test_calculadoras.js confere que os ids existem).
+var CALC_NOS_REGISTROS={
+  'obesidade-acompanhamento-aps':['imc'],
+  'avaliação-multidimensional-idoso-aga-ivcf20':['imc'],
+  'pn-primeira-consulta-até-12s':['ig','imc'],
+  'pn-segundo-trimestre-14-27s':['ig'],
+  'pn-terceiro-trimestre-28s-ao-parto':['ig']
+};
+var IG_ROTEIRO_DO_TRIMESTRE={1:'pn-primeira-consulta-até-12s',2:'pn-segundo-trimestre-14-27s',3:'pn-terceiro-trimestre-28s-ao-parto'};
+function calcDoId(id){ for(var i=0;i<CALCULADORAS.length;i++) if(CALCULADORAS[i].id===id) return CALCULADORAS[i]; return null; }
+function abrirCalc(id,de){
+  if(id==='hidratacao'){ go('hidratacao',de); return; }
+  state={view:'calculadoras',arg:id,de:de}; render(); window.scrollTo(0,0);
+}
+function calcNum(t){ var v=parseFloat(String(t==null?'':t).trim().replace(',','.')); return isFinite(v)?v:NaN; }
+function calcVirgula(n,casas){ return n.toFixed(casas).replace('.',','); }
+function calcPeso(p){ return String(Math.round(p*10)/10).replace('.',','); }
+
+// --- IMC ---
+var IMC_FAIXAS={
+  adulto:[
+    {ate:18.4, nome:'Baixo peso', faixa:'menor que 18,5', atencao:true},
+    {ate:24.9, nome:'Peso adequado (eutrófico)', faixa:'18,5 a 24,9'},
+    {ate:29.9, nome:'Sobrepeso', faixa:'25,0 a 29,9', atencao:true},
+    {ate:34.9, nome:'Obesidade grau I', faixa:'30,0 a 34,9', atencao:true},
+    {ate:39.9, nome:'Obesidade grau II', faixa:'35,0 a 39,9', atencao:true},
+    {ate:1e9, nome:'Obesidade grau III', faixa:'40,0 ou mais', atencao:true}
+  ],
+  idoso:[
+    {ate:22.0, nome:'Baixo peso', faixa:'22,0 ou menos', atencao:true},
+    {ate:26.9, nome:'Peso adequado (eutrófico)', faixa:'mais de 22,0 e menos de 27,0'},
+    {ate:1e9, nome:'Sobrepeso', faixa:'27,0 ou mais', atencao:true}
+  ]
+};
+function imcCalc(pesoTxt,altTxt,grupo){
+  var peso=calcNum(pesoTxt), alt=calcNum(altTxt);
+  if(!(peso>0)) return {erro:'Informe o peso em kg.'};
+  if(!(alt>0)) return {erro:'Informe a altura.'};
+  if(alt>=3) alt=alt/100;
+  if(alt<0.4||alt>2.3) return {erro:'Confira a altura: escreva em metros (1,65) ou em centímetros (165).'};
+  if(peso<1||peso>350) return {erro:'Confira o peso: o cálculo vale de 1 a 350 kg.'};
+  var bruto=peso/(alt*alt);
+  var imc=Math.round(bruto*10)/10;
+  if(imc<8||imc>90) return {erro:'Confira o peso e a altura: o IMC daria '+calcVirgula(imc,1)+' kg/m², fora do possível.'};
+  var r={peso:peso,alt:alt,imc:imc,grupo:grupo,faixas:IMC_FAIXAS[grupo]||null,classe:null};
+  if(r.faixas){
+    for(var i=0;i<r.faixas.length;i++){ if(imc<=r.faixas[i].ate+1e-9){ r.classe=r.faixas[i]; r.indice=i; break; } }
+  }
+  return r;
+}
+function imcTexto(c){
+  var base='Peso '+calcPeso(c.peso)+' kg; altura '+calcVirgula(c.alt,2)+' m; IMC '+calcVirgula(c.imc,1)+' kg/m²';
+  if(c.grupo==='adulto') return base+' (adulto, SISVAN): '+c.classe.nome.toLowerCase()+'.';
+  if(c.grupo==='idoso') return base+' (pessoa idosa, SISVAN): '+c.classe.nome.toLowerCase()+'.';
+  if(c.grupo==='gestante') return base+'. Estado nutricional e ganho de peso avaliados no gráfico da Caderneta da Gestante.';
+  return base+'. Classificação pelo IMC para a idade, na curva da OMS da caderneta.';
+}
+function calcCabecalho(titulo){
+  var de=state.de, back;
+  if(de && byId[de]) back='go(\'detail\',\''+esc(de)+'\')';
+  else if(state.arg) back='go(\'calculadoras\')';
+  else back='go(\'home\')';
+  var rotulo=(de&&byId[de])?'Voltar':(state.arg?'Calculadoras':'Início');
+  return '<div class="crumbs"><button class="btn" onclick="'+back+'">&larr; '+rotulo+'</button><span class="sech">'+titulo+'</span></div>';
+}
+function calculadorasHTML(){
+  if(state.arg==='imc') return imcHTML();
+  if(state.arg==='ig') return igHTML();
+  var h=calcCabecalho('&#129518; Calculadoras');
+  h+='<div class="tiles">'+CALCULADORAS.map(function(c){
+    return '<div class="tile full '+(c.id==='hidratacao'?'hid':'calc')+'" onclick="abrirCalc(\''+c.id+'\')"><div class="emo">'+c.emo+'</div><div><h3>'+esc(c.titulo)+'</h3><p>'+esc(c.desc)+'</p></div></div>';
+  }).join('')+'</div>';
+  h+='<div class="disc">Apoio à decisão: confira as medidas e as datas. As calculadoras não guardam nada; tudo fica só na tela.</div>';
+  return h;
+}
+function imcHTML(){
+  var h=calcCabecalho('&#9878;&#65039; IMC');
+  h+='<div class="block"><div class="ed-form">'+
+    '<label for="imc_grupo">Quem</label>'+
+    '<select id="imc_grupo" onchange="imcCalcular()">'+
+      '<option value="adulto">Adulto (20 a 59 anos)</option>'+
+      '<option value="idoso">Pessoa idosa (60 anos ou mais)</option>'+
+      '<option value="gestante">Gestante</option>'+
+      '<option value="crianca">Criança ou adolescente (menor de 20 anos)</option>'+
+    '</select>'+
+    '<div class="calc-linha"><div><label for="imc_peso">Peso (kg)</label>'+
+    '<input id="imc_peso" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 70 ou 68,5" oninput="imcCalcular()"></div>'+
+    '<div><label for="imc_alt">Altura</label>'+
+    '<input id="imc_alt" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1,65 ou 165" oninput="imcCalcular()"></div></div>'+
+  '</div></div>';
+  h+='<div id="imc_out"></div>';
+  h+='<div class="disc">Apoio à decisão: confirme o peso e a altura aferidos. O IMC não distingue gordura de músculo nem mostra a distribuição da gordura; junte a circunferência da cintura e a avaliação clínica. Fonte: Brasil. MS. SISVAN, pontos de corte do IMC do adulto (OMS) e da pessoa idosa (Lipschitz, 1994).</div>';
+  return h;
+}
+function imcCalcular(){
+  var out=document.getElementById('imc_out'); if(!out) return;
+  var pTxt=document.getElementById('imc_peso').value, aTxt=document.getElementById('imc_alt').value;
+  if(String(pTxt).trim()===''||String(aTxt).trim()===''){ out.innerHTML=''; return; }
+  var c=imcCalc(pTxt,aTxt,document.getElementById('imc_grupo').value);
+  if(c.erro){ out.innerHTML='<div class="alarmbox"><div class="ab-h">'+esc(c.erro)+'</div></div>'; return; }
+  var h='<div class="hid-big"><div class="n">IMC '+calcVirgula(c.imc,1)+' kg/m²</div><div class="l">'+calcPeso(c.peso)+' kg &divide; ('+calcVirgula(c.alt,2)+' m)&sup2;</div>';
+  if(c.classe) h+='<div class="calc-cls'+(c.classe.atencao?' atencao':'')+'">'+esc(c.classe.nome)+'</div>';
+  h+='</div>';
+  if(c.faixas){
+    h+='<div class="block"><h3>Faixas do SISVAN — '+(c.grupo==='idoso'?'pessoa idosa':'adulto')+'</h3><table class="calc-faixas">'+
+      c.faixas.map(function(f,i){ return '<tr'+(i===c.indice?' class="aqui"':'')+'><td>'+esc(f.faixa)+'</td><td>'+esc(f.nome)+'</td></tr>'; }).join('')+
+      '</table></div>';
+    if(c.grupo==='adulto' && c.imc>=25) h+='<div class="block enc"><h3>Excesso de peso</h3><div style="font-size:14px">Siga o roteiro do acompanhamento da obesidade na APS (metas, estágios do tratamento e quando encaminhar). <a href="#" onclick="abrirReg(\'obesidade-acompanhamento-aps\');return false;">Abrir o registro</a></div></div>';
+    if(c.grupo==='idoso') h+='<div class="block"><h3>Na pessoa idosa</h3><div style="font-size:14px">A faixa é mais alta que a do adulto: no idoso, o baixo peso pesa mais que o sobrepeso (perda de massa muscular, fragilidade). Perda de peso sem querer pede avaliação. <a href="#" onclick="abrirReg(\'avaliação-multidimensional-idoso-aga-ivcf20\');return false;">Abrir a avaliação multidimensional (IVCF-20)</a></div></div>';
+  } else if(c.grupo==='gestante'){
+    h+='<div class="block enc"><h3>Gestante</h3><div style="font-size:14px">Na gestante, não use as faixas do adulto: o estado nutricional e o ganho de peso se acompanham pelo <b>gráfico da Caderneta da Gestante</b>, a cada consulta.</div></div>';
+  } else {
+    h+='<div class="block enc"><h3>Menor de 20 anos</h3><div style="font-size:14px">Abaixo de 20 anos, o IMC se classifica pela idade e pelo sexo, na <b>curva de IMC para a idade da OMS</b> (Caderneta da Criança ou do Adolescente). Este número serve para marcar o ponto na curva.</div></div>';
+  }
+  h+='<div class="block"><h3>&#128221; Texto para o prontuário</h3><div class="hid-txt" id="imc_txt">'+esc(imcTexto(c))+'</div><button class="btn" onclick="copyEl(\'imc_txt\')">&#128203; Copiar texto</button></div>';
+  out.innerHTML=h;
+}
+function abrirReg(id){ if(byId[id]) go('detail',id); }
+
+// --- Idade gestacional e DPP (datas em dias UTC desde 1970, para o fuso não mudar o dia) ---
+function diaUTC(a,m,d){
+  if(!(a>=1900&&a<=2200)||m<1||m>12||d<1||d>31) return NaN;
+  var x=Date.UTC(a,m-1,d), dt=new Date(x);
+  if(dt.getUTCDate()!==d||dt.getUTCMonth()!==m-1) return NaN;
+  return Math.round(x/864e5);
+}
+function dataDoTexto(t){
+  t=String(t==null?'':t).trim(); var m;
+  if((m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(t))) return diaUTC(+m[1],+m[2],+m[3]);
+  if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t))) return diaUTC(+m[3],+m[2],+m[1]);
+  return NaN;
+}
+function diaHoje(agora){ var n=agora||new Date(); return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5); }
+function dataBR(dia){ var d=new Date(dia*864e5); return ('0'+d.getUTCDate()).slice(-2)+'/'+('0'+(d.getUTCMonth()+1)).slice(-2)+'/'+d.getUTCFullYear(); }
+function dataISO(dia){ var d=new Date(dia*864e5); return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2); }
+function igExtenso(sem,d){ return sem+(sem===1?' semana':' semanas')+(d?' e '+d+(d===1?' dia':' dias'):''); }
+function igCalc(modo,o){
+  var ref=dataDoTexto(o.ref);
+  if(isNaN(ref)) return {erro:'Informe a data da consulta.'};
+  var inicio, usg=null;
+  if(modo==='usg'){
+    var dUsg=dataDoTexto(o.usgData);
+    if(isNaN(dUsg)) return {erro:'Informe a data da ultrassonografia.'};
+    var sTxt=String(o.usgSem==null?'':o.usgSem).trim(), dTxt=String(o.usgDias==null?'':o.usgDias).trim();
+    if(!/^\d{1,2}$/.test(sTxt)||+sTxt<4||+sTxt>42) return {erro:'Informe a idade gestacional da ultrassonografia: semanas de 4 a 42.'};
+    if(dTxt!==''&&(!/^\d$/.test(dTxt)||+dTxt>6)) return {erro:'Os dias da ultrassonografia vão de 0 a 6.'};
+    if(dUsg>ref) return {erro:'A data da ultrassonografia está depois da data da consulta.'};
+    usg={dia:dUsg,sem:+sTxt,d:dTxt===''?0:+dTxt};
+    inicio=dUsg-(usg.sem*7+usg.d);
+  } else {
+    inicio=dataDoTexto(o.dum);
+    if(isNaN(inicio)) return {erro:'Informe a data da última menstruação (DUM), o 1º dia do sangramento.'};
+    if(inicio>ref) return {erro:'A DUM está depois da data da consulta.'};
+  }
+  var dias=ref-inicio;
+  if(dias>44*7) return {erro:'Confira as datas: a idade gestacional passaria de 44 semanas.'};
+  var sem=Math.floor(dias/7), d=dias%7;
+  var r={modo:modo,inicio:inicio,ref:ref,dias:dias,sem:sem,d:d,tri:sem<14?1:(sem<28?2:3),dpp:inicio+280,usg:usg,avisos:[]};
+  r.faltam=r.dpp-ref;
+  if(sem>=41) r.avisos.push('Com 41 semanas ou mais: confira as datas e siga o fluxo do pré-natal do município para a gestação que passou da data provável do parto.');
+  return r;
+}
+function igTexto(c){
+  var t=c.modo==='usg'
+    ? 'USG de '+dataBR(c.usg.dia)+' com IG de '+igExtenso(c.usg.sem,c.usg.d)+'. '
+    : 'DUM '+dataBR(c.inicio)+'. ';
+  t+='Em '+dataBR(c.ref)+': IG de '+igExtenso(c.sem,c.d)+' pela '+(c.modo==='usg'?'ultrassonografia':'DUM')+' ('+c.tri+'º trimestre). ';
+  t+='DPP '+dataBR(c.dpp)+'.';
+  return t;
+}
+function igHTML(){
+  var hoje=dataISO(diaHoje());
+  var h=calcCabecalho('&#129328; Idade gestacional e DPP');
+  h+='<div class="block"><div class="ed-form">'+
+    '<label for="ig_modo">Calcular pela</label>'+
+    '<select id="ig_modo" onchange="igModo();igCalcular()"><option value="dum">DUM (data da última menstruação)</option><option value="usg">Ultrassonografia</option></select>'+
+    '<div id="ig_dum_box"><label for="ig_dum">DUM: 1º dia do último sangramento</label>'+
+    '<input id="ig_dum" type="date" max="'+hoje+'" onchange="igCalcular()" oninput="igCalcular()"></div>'+
+    '<div id="ig_usg_box" style="display:none"><label for="ig_usg_data">Data da ultrassonografia</label>'+
+    '<input id="ig_usg_data" type="date" max="'+hoje+'" onchange="igCalcular()" oninput="igCalcular()">'+
+    '<div class="calc-linha"><div><label for="ig_usg_sem">IG no exame: semanas</label>'+
+    '<input id="ig_usg_sem" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 9" oninput="igCalcular()"></div>'+
+    '<div><label for="ig_usg_dias">e dias</label>'+
+    '<input id="ig_usg_dias" type="text" inputmode="numeric" autocomplete="off" placeholder="0 a 6" oninput="igCalcular()"></div></div></div>'+
+    '<label for="ig_ref">Data da consulta</label>'+
+    '<input id="ig_ref" type="date" value="'+hoje+'" onchange="igCalcular()" oninput="igCalcular()">'+
+  '</div></div>';
+  h+='<div id="ig_out"></div>';
+  h+='<div class="block"><h3>DUM e ultrassonografia</h3><div style="font-size:14px">A DUM é o 1º dia do sangramento da última menstruação. Quando ela é certa, com ciclos regulares e sem anticoncepcional hormonal, é o método de escolha. Tem a DUM e uma USG do 1º trimestre? Calcule pelas duas, registre as duas e converse com a gestante sobre elas; se as datas não baterem, discuta com o médico da equipe.</div></div>';
+  h+='<div class="disc">Apoio à decisão: confira as datas na Caderneta da Gestante. A DPP é a DUM mais 280 dias (40 semanas); a regra de Näegele, feita à mão, pode dar alguns dias de diferença. Fontes: BVS APS, Segunda Opinião Formativa sobre a IG e a DPP pela DUM (Núcleo de Telessaúde de Pernambuco, 2019), com base em Brasil. MS. Atenção ao pré-natal de baixo risco (Cadernos de Atenção Básica nº 32), 2012.</div>';
+  return h;
+}
+function igModo(){
+  var usg=document.getElementById('ig_modo').value==='usg';
+  document.getElementById('ig_dum_box').style.display=usg?'none':'block';
+  document.getElementById('ig_usg_box').style.display=usg?'block':'none';
+}
+function igCalcular(){
+  var out=document.getElementById('ig_out'); if(!out) return;
+  var modo=document.getElementById('ig_modo').value;
+  var o={ref:document.getElementById('ig_ref').value, dum:document.getElementById('ig_dum').value,
+    usgData:document.getElementById('ig_usg_data').value, usgSem:document.getElementById('ig_usg_sem').value, usgDias:document.getElementById('ig_usg_dias').value};
+  var vazio = modo==='usg' ? (String(o.usgData).trim()===''||String(o.usgSem).trim()==='') : String(o.dum).trim()==='';
+  if(vazio){ out.innerHTML=''; return; }
+  var c=igCalc(modo,o);
+  if(c.erro){ out.innerHTML='<div class="alarmbox"><div class="ab-h">'+esc(c.erro)+'</div></div>'; return; }
+  var h='<div class="hid-big"><div class="n">'+igExtenso(c.sem,c.d)+'</div><div class="l">em '+dataBR(c.ref)+', pela '+(c.modo==='usg'?'ultrassonografia':'DUM')+' &middot; '+c.tri+'º trimestre</div></div>';
+  h+='<div class="hid-grid">'+
+    '<div><b>'+dataBR(c.dpp)+'</b><span>Data provável do parto (40 semanas)</span></div>'+
+    '<div><b>'+(c.faltam>=0?c.faltam+(c.faltam===1?' dia':' dias'):(-c.faltam)+(c.faltam===-1?' dia':' dias'))+'</b><span>'+(c.faltam>=0?'até a DPP':'depois da DPP')+'</span></div>'+
+  '</div>';
+  c.avisos.forEach(function(a){ h+='<div class="disc" style="margin:0 0 10px">&#9888;&#65039; '+esc(a)+'</div>'; });
+  var rot=IG_ROTEIRO_DO_TRIMESTRE[c.tri];
+  if(rot && byId[rot]) h+='<div class="block"><h3>'+c.tri+'º trimestre</h3><div style="font-size:14px"><a href="#" onclick="abrirReg(\''+rot+'\');return false;">Abrir o roteiro: '+esc(byId[rot].titulo)+'</a></div></div>';
+  h+='<div class="block"><h3>&#128221; Texto para o prontuário</h3><div class="hid-txt" id="ig_txt">'+esc(igTexto(c))+'</div><button class="btn" onclick="copyEl(\'ig_txt\')">&#128203; Copiar texto</button></div>';
   out.innerHTML=h;
 }
 
