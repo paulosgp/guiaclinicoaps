@@ -312,7 +312,7 @@ var APP_NAME = 'GuiaClínicoAPS';
 var APP_AUTOR = "Paulo Sérgio Gomes Pereira, Enfermeiro — São Mateus do Sul (PR)";
 var OUV_WHATS = '5542988724354';
 var OUV_EMAIL = 'guiaaps.saude@gmail.com';
-var ALLOWED = false;    // liberado após aceitar o aviso de segurança
+var ALLOWED = false;    // liberado ao entrar no app (initApp)
 
 var UPDATE_KEY = "GuiaClinicoAPS::upd::ffccf8d79f87b7fb45670d318dcdaa0abc5b3be391cc24c7::PAULO";
 var UPDATE_URL = "https://raw.githubusercontent.com/paulosgp/guiaclinicoaps-update/main/atualizacao.json";
@@ -1250,6 +1250,15 @@ function legalHTML(which){
   return h;
 }
 var LEGAL_AVISO='<h3>Aviso Legal e de Responsabilidade</h3>'+
+'<div style="background:#fff4f1;border-left:4px solid var(--alarme);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px;text-align:left">'+
+'<b>Use com segurança:</b>'+
+'<ul style="margin:8px 0 0 0;padding-left:18px;line-height:1.55">'+
+'<li>Toda situação traz <b>sinais de alarme</b> e <b>critério de encaminhamento</b> — leia-os sempre.</li>'+
+'<li>Diante de sinal de alarme, dúvida diagnóstica ou caso fora do escopo da enfermagem, <b>encaminhe ao médico</b> ou acione a urgência/SAMU 192.</li>'+
+'<li>Só prescreva o que o seu <b>protocolo institucional ou portaria municipal</b> autoriza (etiquetas &#9989; / &#128994; / &#9888;&#65039;). Na dúvida, não prescreva.</li>'+
+'<li><b>Confira doses, contraindicações e bulas</b> antes de qualquer conduta.</li>'+
+'<li>A decisão e a responsabilidade pelo cuidado são <b>exclusivamente do profissional</b>.</li>'+
+'</ul></div>'+
 '<p>Este aplicativo é uma <b>ferramenta de apoio à decisão clínica</b> destinada a profissionais de enfermagem da Atenção Primária. Ele <b>não substitui</b> o julgamento clínico, a avaliação individual do paciente, os protocolos oficiais vigentes, nem a consulta às bulas e fontes primárias.</p>'+
 '<p>O conteúdo foi redigido de forma independente e fundamentado em fontes públicas (Ministério da Saúde, PCDT, Cadernos de Atenção Básica, sociedades de especialidade). Ainda assim, <b>doses, indicações e condutas devem ser conferidas e validadas</b> pelo profissional antes do uso, e ajustadas ao protocolo do seu município e ao escopo legal da enfermagem (normas do COFEN/COREN).</p>'+
 '<p>O escopo de prescrição do enfermeiro (etiquetas &#9989;/&#128994;/&#9888;&#65039;) reflete um protocolo municipal de referência e <b>pode não corresponder ao seu município</b>. O rol só é alterado pelo autor; confira o protocolo do seu município antes de prescrever.</p>'+
@@ -1278,47 +1287,10 @@ var LEGAL_TERMOS='<h3>Termos de Uso</h3>'+
 '<p>O conteúdo clínico é de autoria própria e mantido pelo autor, não editável pelo app, assim como o rol de medicamentos. Confira o protocolo do seu município antes de prescrever.</p>'+
 '<p style="margin-top:14px;font-size:12px;color:var(--muted)">Veja também o <a onclick="go(\'legal\',\'aviso\')">Aviso Legal</a> e a <a onclick="go(\'legal\',\'privacidade\')">Política de Privacidade</a>.</p>';
 
-// ===== Aviso de segurança / aceite na primeira abertura =====
-var AVISO_VER=1;
-var AVISO_TEXTO=
-'<p style="font-size:14.5px;line-height:1.55;text-align:left">Este aplicativo é uma <b>ferramenta de apoio à decisão</b> para enfermeiros da Atenção Primária. As orientações aqui são <b>sugestões de apoio, não regras obrigatórias</b>: elas <b>não substituem</b> a sua avaliação clínica nem <b>ampliam</b> as competências legais da enfermagem.</p>'+
-'<div style="background:#fff4f1;border-left:4px solid var(--alarme);border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px;text-align:left">'+
-'<b>Use com segurança:</b>'+
-'<ul style="margin:8px 0 0 0;padding-left:18px;line-height:1.55">'+
-'<li>Toda situação traz <b>sinais de alarme</b> e <b>critério de encaminhamento</b> — leia-os sempre.</li>'+
-'<li>Diante de sinal de alarme, dúvida diagnóstica ou caso fora do escopo da enfermagem, <b>encaminhe ao médico</b> ou acione a urgência/SAMU 192.</li>'+
-'<li>Só prescreva o que o seu <b>protocolo institucional ou portaria municipal</b> autoriza (etiquetas &#9989; / &#128994; / &#9888;&#65039;). Na dúvida, não prescreva.</li>'+
-'<li><b>Confira doses, contraindicações e bulas</b> antes de qualquer conduta.</li>'+
-'<li>A decisão e a responsabilidade pelo cuidado são <b>exclusivamente do profissional</b>.</li>'+
-'</ul></div>'+
-'<p style="font-size:12.5px;color:var(--muted);text-align:left">Conteúdo fundamentado em fontes públicas (Ministério da Saúde, PCDT, Cadernos de Atenção Básica). Pode conter imprecisões — valide clinicamente. Os Termos de Uso e o Aviso Legal completos ficam no rodapé do aplicativo.</p>';
-function avisoAceito(){ try{ return parseInt(localStorage.getItem('gca_aviso')||'0',10) >= AVISO_VER; }catch(e){ return false; } }
-var _avisoCb=null;
-function showAvisoSeguranca(cb){
-  _avisoCb=cb||null; ALLOWED=false;
-  var sb=document.getElementById('searchbar'); if(sb)sb.style.display='none';
-  var g=document.getElementById('gear'); if(g)g.style.display='none';
-  var _ab=document.getElementById('ajudabtn'); if(_ab)_ab.style.display='none';
-  var bar=document.getElementById('wmbar'); if(bar)bar.style.display='none';
-  document.getElementById('app').innerHTML='<div class="lic-gate"><div class="lic-card" style="max-width:660px">'+
-    '<div class="lic-logo" style="background:var(--alarme)">&#9888;&#65039;</div>'+
-    '<h2 style="margin-bottom:4px">Antes de começar — leia</h2>'+
-    '<p style="font-size:13px;color:var(--muted);text-align:left;margin:0 0 12px">'+APP_NAME+' — elaborado por '+esc(APP_AUTOR)+'</p>'+
-    AVISO_TEXTO+
-    '<div style="display:flex;gap:10px;align-items:flex-start;text-align:left;margin:10px 0 16px">'+
-      '<input type="checkbox" id="aviso_ck" style="width:18px;min-width:18px;height:18px;margin:2px 0 0;padding:0;flex:0 0 auto;-webkit-appearance:checkbox;appearance:auto;cursor:pointer">'+
-      '<label for="aviso_ck" style="display:block;margin:0;font-size:14px;font-weight:400;color:var(--ink);text-transform:none;letter-spacing:normal;line-height:1.5;cursor:pointer">Li e <b>aceito os Termos de Uso e o Aviso Legal</b> deste aplicativo. Entendo que o conteúdo é <b>apoio à decisão, não uma regra obrigatória</b> — a responsabilidade e o julgamento clínico são sempre meus, respeitando os limites legais da enfermagem e encaminhando ao médico quando indicado.</label>'+
-    '</div>'+
-    '<button class="btn primary lic-btn" id="aviso_btn" onclick="aceitarAviso()">Concordo e quero continuar</button>'+
-    '</div></div>';
-  document.getElementById('ft').innerHTML=''; window.scrollTo(0,0);
-}
-function aceitarAviso(){
-  var ck=document.getElementById('aviso_ck'), msgEl=document.getElementById('aviso_btn');
-  if(!ck || !ck.checked){ alert('Marque a caixa confirmando a leitura para continuar.'); return; }
-  try{ localStorage.setItem('gca_aviso', String(AVISO_VER)); }catch(e){}
-  var cb=_avisoCb; _avisoCb=null; if(cb) cb();
-}
+// ===== Sem tela de aceite (08/12/2026, pedido do Paulo) =====
+// A tela "Antes de começar — leia" (o aceite dos Termos na 1ª abertura, versão em gca_aviso) saiu: o app abre direto.
+// O aviso de apoio à decisão fica no rodapé de toda tela, e os Termos, o Aviso Legal (com o "Use com segurança") e a
+// Privacidade ficam nos links do rodapé. A chave gca_aviso que ficou nos aparelhos não é mais lida.
 function footHTML(){
   var wm='<div style="font-weight:700;color:var(--teal-d);margin-bottom:6px">'+APP_NAME+' — elaborado por '+esc(APP_AUTOR)+'</div>';
   return wm+
@@ -1328,9 +1300,8 @@ function footHTML(){
 }
 function copyEl(id){ var t=document.getElementById(id).innerText; navigator.clipboard.writeText(t).then(function(){ if(window.event&&window.event.target){window.event.target.textContent='✓ Copiado!'; setTimeout(function(){window.event.target.textContent='📋 Copiar texto';},1500);} }); }
 
-// init — aceite do aviso de segurança, depois abre o app direto (sem ativação)
+// init — abre o app direto (sem aceite e sem ativação)
 (function boot(){
-  if(!avisoAceito()){ showAvisoSeguranca(entrarApp); return; }
   entrarApp();
 })();
 </script>
