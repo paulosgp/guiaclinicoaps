@@ -245,6 +245,18 @@
   .calc-faixas td{border-top:1px solid var(--line);padding:5px 6px}
   .calc-faixas tr.aqui td{background:var(--teal-l);font-weight:700}
   .calc-linha{display:flex;gap:8px} .calc-linha>div{flex:1}
+  .tile.esc{border-left:5px solid #be185d}
+  .esc-grupo{margin:18px 2px 8px;font-size:15px;color:var(--muted)}
+  .esc-abertura{font-size:14px;font-style:italic;margin:0 2px 10px;color:var(--teal-d)}
+  .esc-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;background:var(--card)}
+  .esc-q{font-size:14.5px;margin-bottom:7px}
+  .esc-nota{font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .esc-op{display:flex;flex-wrap:wrap;gap:6px}
+  .esc-op label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;cursor:pointer;background:#fff}
+  .esc-op label:has(input:checked){background:var(--teal-l);border-color:var(--teal);font-weight:700}
+  .esc-pt{color:var(--muted);font-weight:400}
+  .esc-prog{font-size:13px;color:var(--muted);text-align:center;margin:10px 0}
+  .esc-lista{margin:6px 0 4px;padding-left:18px} .esc-lista li{margin:3px 0}
   .medrow{border:1px solid var(--line);border-radius:9px;padding:9px;margin:7px 0;background:#fbfcfd}
   .medrow input,.medrow select{margin-top:4px}
   .tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
@@ -309,7 +321,7 @@ var BOOST = [{"gatilhos":["dor no ouvido","dor de ouvido","ouvido doendo","ouvid
 var MEDS = {"fonte":"Classificacao de prescricao ALINHADA E VALIDADA item a item (2026-06) contra o protocolo municipal oficial \"Protocolo de Prescricao de Medicamentos pelo Enfermeiro na APS - Sao Mateus do Sul/PR\" (rol do item 7; base Resolucao COFEN no 801/2026, Anexo II, e protocolos do Ministerio da Saude). Complementada por: ANVISA IN no 285/2024 (MIP/isentos) e Portaria SVS/MS no 344/1998 (controle especial). Listas editaveis no app - ajuste ao protocolo vigente do seu municipio.","atualizadoEm":"2026-06 (validada vs protocolo SMS)","labels":{"enfermeiro":"Enfermeiro pode prescrever (se protocolo ou portaria municipal autorizar)","mip":"Isento de prescrição, venda livre (MIP)","medico":"Requer prescrição médica"},"grupos":{"Antibióticos":["benzilpenicilina benzatina","amoxicilina","amoxicilina+clavulanato","ampicilina","cefalexina","ceftriaxona","azitromicina","eritromicina","doxiciclina","tetraciclina","sulfametoxazol+trimetoprim","ciprofloxacino","levofloxacino","nitrofurantoína","metronidazol","secnidazol","clindamicina"],"Antifúngicos":["nistatina","miconazol","fluconazol","itraconazol","cetoconazol","clotrimazol","tioconazol","terbinafina"],"Antivirais":["aciclovir"],"ISTs tópicos / HPV":["ácido tricloroacético (ATA)","podofilina","imiquimode"],"Antiparasitários":["mebendazol","albendazol","tiabendazol","ivermectina","permetrina","benzoato de benzila","deltametrina"],"Contracepção":["etinilestradiol+levonorgestrel","etinilestradiol+desogestrel","etinilestradiol+gestodeno","desogestrel","noretisterona","medroxiprogesterona","medroxiprogesterona+estradiol","noretisterona+estradiol","etonogestrel","levonorgestrel","implante de etonogestrel","DIU de cobre","DIU hormonal (levonorgestrel)"],"PEP / PrEP":["dolutegravir","lamivudina","tenofovir (TDF)","TDF+lamivudina","zidovudina+lamivudina (AZT/3TC)","darunavir+ritonavir","tenofovir+entricitabina (TDF/FTC)"],"Analgésicos / antitérmicos / AINEs":["dipirona","paracetamol","ibuprofeno","diclofenaco","piroxicam","nimesulida","ácido acetilsalicílico (AAS)","butilbrometo de escopolamina (hioscina)"],"Antieméticos / gastrointestinal":["dimenidrato+piridoxina","metoclopramida","ondansetrona","simeticona/dimeticona","hidróxido de alumínio","sais de reidratação oral (SRO)","sulfato de zinco (diarreia)","supositório de glicerina"],"Gestação / suplementos / puericultura":["ácido fólico","sulfato ferroso","vitamina A","vitamina D (colecalciferol)","carbonato de cálcio","piridoxina (vitamina B6)","vitamina C","complexo B","polivitamínico"],"Pré-eclâmpsia / HAS na gestação":["AAS","metildopa (alfametildopa)","nifedipina"],"Tópicos de pele":["mupirocina","neomicina+bacitracina"],"Feridas e curativos (protocolo de enfermagem)":["sulfadiazina de prata","papaína","polihexanida (PHMB)","alginato de cálcio","hidrocoloide","carvão ativado com prata","hidrogel","ácidos graxos essenciais (AGE)","gaze com soro fisiológico"],"Vaginal / atrofia":["estriol creme","estradiol creme vaginal","metronidazol gel vaginal","violeta de genciana"],"Respiratório (AIDPI / protocolo)":["salbutamol","fenoterol","solução nasal de cloreto de sódio"],"Tuberculose / Hanseníase":["isoniazida","rifampicina","pirazinamida","etambutol","RHZE","RH","dapsona","clofazimina","rifapentina (3HP)"],"HAS / DM (continuidade em paciente estável)":["metformina","gliclazida","glibenclamida","insulina NPH","insulina regular","hidroclorotiazida","furosemida","espironolactona","atenolol","metoprolol","carvedilol","propranolol","anlodipino","verapamil","hidralazina","enalapril","captopril","losartana"],"Continuidade — uso contínuo (renovação, se protocolo municipal autorizar)":["levotiroxina","sinvastatina","omeprazol"],"Corticoides (uso pontual, se protocolo municipal autorizar)":["prednisona","dexametasona","betametasona","hidrocortisona"],"Tabagismo":["nicotina (TRN — goma/adesivo)"],"Emergência pós-vacina":["adrenalina IM"]},"mip":["ácido acetilsalicílico","aas","dipirona","paracetamol","ibuprofeno","naproxeno","loxoprofeno","aceclofenaco","diclofenaco dietilamônio","diclofenaco gel","nimesulida gel","salicilato de metila","salicilato de etilenoglicol","cânfora","levomentol","mentol","hidróxido de alumínio","hidróxido de magnésio","magaldrato","alginato de sódio","bicarbonato de sódio","carbonato de cálcio","simeticona","dimeticona","oxetacaína","bisacodil","lactulose","picossulfato de sódio","macrogol","psílio","plantago ovata","sorbitol","óleo mineral","supositório de glicerina","docusato","loratadina","desloratadina","fexofenadina","levocetirizina","cetirizina","ebastina","epinastina","dexclorfeniramina","clorfeniramina","prometazina","meclizina","isotipendil","acetilcisteína","n-acetilcisteína","carbocisteína","ambroxol","bromexina","guaifenesina","dextrometorfano","dropropizina","cloperastina","clobutinol","cloreto de sódio nasal","azelastina","oximetazolina","eucaliptol","guaiacol","oxiconazol","butenafina","amorolfina","flutrimazol","sulfeto de selênio","coaltar","ácido undecilênico","iodopovidona","pvpi","peróxido de hidrogênio","água oxigenada","clorexidina degermante","acetato de hidrocortisona","hidrocortisona creme","colagenase","dexpantenol","alantoína","ureia creme","óxido de zinco","calamina","ácido azelaico","ácido salicílico","lágrima artificial","álcool polivinílico","carmelose","hipromelose","hialuronato de sódio","dextrana","carbômero","nafazolina + feniramina","fenol + mentol otológico","hidroxiquinolina + trolamina","benzidamina","cloreto de cetilpiridínio","benzocaína","tirotricina","dequalínio","flurbiprofeno pastilha","policresuleno","cinchocaína","tribenosídeo","heparina gel","polissulfato de mucopolissacarídeo","fenazopiridina","penciclovir","aciclovir creme labial","saccharomyces boulardii","bacillus","racecadotrila","boldo","alcachofra","silimarina","cloreto de colina","metionina","ciproeptadina","menaquinona","alfaestradiol capilar","soro fisiológico","cloreto de sódio 0,9","água boricada","glicerina"],"fitoterapicos":["guaco (Mikania glomerata)","alcachofra (Cynara scolymus)","boldo (Peumus boldus)","espinheira-santa (Maytenus ilicifolia)","cáscara-sagrada","sene (Senna alexandrina)","psílio (Plantago ovata)","garra-do-diabo (Harpagophytum)","babosa / aloe vera","maracujá (Passiflora)","melissa","valeriana","camomila (Matricaria)","gengibre","hortelã / hortelã-pimenta","funcho","tanchagem","eucalipto","isoflavona de soja","unha-de-gato","calêndula","barbatimão","aroeira","goiabeira","pau-ferro/jucá","erva-de-bicho","óleo de girassol","salgueiro-branco","equinácea","própolis"],"controlados":["morfina","fentanila","metadona","oxicodona","codeína","tramadol","buprenorfina","petidina","meperidina","hidromorfona","sufentanila","remifentanila","nalbufina","tapentadol","naloxona","naltrexona","metilfenidato","anfetamina","dexanfetamina","lisdexanfetamina","modafinila","femproporex","anfepramona","sibutramina","mazindol","fentermina","diazepam","clonazepam","alprazolam","lorazepam","bromazepam","midazolam","clobazam","clordiazepóxido","flurazepam","nitrazepam","estazolam","cloxazolam","oxazepam","zolpidem","zopiclona","fenobarbital","pentobarbital","tiopental","triazolam","buspirona","hidrato de cloral","fluoxetina","sertralina","paroxetina","escitalopram","citalopram","fluvoxamina","venlafaxina","desvenlafaxina","duloxetina","bupropiona","amitriptilina","nortriptilina","imipramina","clomipramina","maprotilina","mirtazapina","trazodona","tianeptina","vortioxetina","mianserina","moclobemida","tranilcipromina","haloperidol","risperidona","olanzapina","quetiapina","clozapina","aripiprazol","ziprasidona","clorpromazina","levomepromazina","flufenazina","periciazina","sulpirida","tioridazina","paliperidona","lurasidona","amissulprida","pimozida","zuclopentixol","tiaprida","carbamazepina","oxcarbazepina","ácido valpróico","valproato","divalproato","fenitoína","lamotrigina","topiramato","pregabalina","gabapentina","levetiracetam","vigabatrina","primidona","etossuximida","lítio","carbonato de lítio","levodopa","carbidopa","pramipexol","ropinirol","biperideno","amantadina","selegilina","entacapona","triexifenidil","cetamina","ketamina","propofol","etomidato","isotretinoína","acitretina","talidomida","lenalidomida","pomalidomida","testosterona","nandrolona","estanozolol","oxandrolona","somatropina","mesterolona","oximetolona","danazol","varfarina","warfarina","femprocumona","apixabana","rivaroxabana","dabigatrana","edoxabana","enoxaparina","heparina sódica","fondaparinux","dalteparina","metotrexato","ciclofosfamida","azatioprina","ciclosporina","tacrolimo","micofenolato","sirolimo","cisplatina","carboplatina","paclitaxel","docetaxel","capecitabina","gemcitabina","imatinibe","rituximabe","trastuzumabe","pembrolizumabe","nivolumabe","adalimumabe","etanercepte","infliximabe","tocilizumabe","secuquinumabe","ustequinumabe","golimumabe","certolizumabe","tofacitinibe","baricitinibe","amiodarona","propafenona","sotalol","flecainida","dronedarona","digoxina","mexiletina","metimazol","tiamazol","propiltiouracil","carbimazol","insulina glargina","insulina lispro","insulina aspart","insulina detemir","insulina degludeca","insulina glulisina","oseltamivir","ganciclovir","valganciclovir","sofosbuvir","daclatasvir","ribavirina","entecavir","misoprostol","sildenafila","tadalafila","orlistat","dissulfiram","vareniclina","cabergolina","bromocriptina","metilergometrina","ergotamina","ácido zoledrônico","alendronato","risedronato","ibandronato","denosumabe","teriparatida"]};
 var ANAMNESE = [{"id":"febre","pergunta":"Tem febre ou sensação de febre (≥ 37,8°C)?","termos":["febre","febril","calafrio","temperatura elevada"],"grupo":"geral","tipo":"sintoma"},{"id":"febre_alta","pergunta":"A febre é alta (≥ 38,5–39°C) ou persistente?","termos":["febre alta","febre elevada","hipertermia","38,5","39"],"grupo":"geral","tipo":"sintoma"},{"id":"mal_estar","pergunta":"Tem mal-estar geral, prostração ou fraqueza importante?","termos":["mal-estar","mal estar","prostracao","prostrado","astenia","fraqueza","adinamia","fadiga"],"grupo":"geral","tipo":"sintoma"},{"id":"perda_peso","pergunta":"Tem perda de peso não intencional?","termos":["perda de peso","emagrecimento","emagreceu","perda ponderal"],"grupo":"geral","tipo":"sintoma"},{"id":"sudorese_noturna","pergunta":"Tem sudorese noturna (suor à noite)?","termos":["sudorese noturna","suor noturno","sudorese"],"grupo":"geral","tipo":"sintoma"},{"id":"anorexia","pergunta":"Está sem apetite (inapetência)?","termos":["inapetencia","anorexia","sem apetite","hiporexia"],"grupo":"geral","tipo":"sintoma"},{"id":"linfonodo","pergunta":"Tem ínguas (gânglios aumentados)?","termos":["linfonodo","adenomegalia","ingua","adenopatia","gangli"],"grupo":"geral","tipo":"sintoma"},{"id":"inicio_subito","pergunta":"O quadro começou de forma súbita (de repente)?","termos":["subito","subita","agudo inicio","inicio repentino","de repente"],"grupo":"tempo","tipo":"tempo"},{"id":"agudo","pergunta":"O início foi recente (poucas horas a poucos dias)?","termos":["agudo","aguda","ha 2 dias","ha 3 dias","recente"],"grupo":"tempo","tipo":"tempo"},{"id":"cronico","pergunta":"É um problema arrastado/crônico (semanas ou mais) ou recorrente?","termos":["cronico","cronica","recorrente","persistente","semanas","ha meses","arrastado"],"grupo":"tempo","tipo":"tempo"},{"id":"tosse","pergunta":"Tem tosse?","termos":["tosse","tossindo"],"grupo":"respiratorio","tipo":"sintoma"},{"id":"tosse_seca","pergunta":"A tosse é seca (sem catarro)?","termos":["tosse seca","tosse irritativa","sem secrecao"],"grupo":"respiratorio","tipo":"sintoma"},{"id":"tosse_produtiva","pergunta":"A tosse tem catarro (produtiva)?","termos":["tosse produtiva","expectoracao","catarro","secrecao purulenta","escarro"],"grupo":"respiratorio","tipo":"sintoma"},{"id":"dispneia","pergunta":"Tem falta de ar (dispneia)?","termos":["dispneia","falta de ar","cansaco respiratorio","sufocamento"],"grupo":"respiratorio","tipo":"sintoma"},{"id":"sibilancia","pergunta":"Tem chiado no peito (sibilância)?","termos":["sibilancia","chiado","sibilo","broncoespasmo","peito fechado"],"grupo":"respiratorio","tipo":"sintoma"},{"id":"dor_garganta","pergunta":"Tem dor de garganta?","termos":["dor de garganta","odinofagia","dor para engolir","faringe","garganta inflamada"],"grupo":"orl","tipo":"sintoma"},{"id":"exsudato_garganta","pergunta":"Há placas/pus na garganta (exsudato)?","termos":["exsudato","placas","pus na garganta","amigdal","tonsil"],"grupo":"orl","tipo":"sintoma"},{"id":"coriza","pergunta":"Tem coriza/nariz escorrendo?","termos":["coriza","rinorreia","nariz escorrendo","secrecao nasal"],"grupo":"orl","tipo":"sintoma"},{"id":"obstrucao_nasal","pergunta":"Tem nariz entupido (obstrução nasal)?","termos":["obstrucao nasal","nariz entupido","congestao nasal","entupido"],"grupo":"orl","tipo":"sintoma"},{"id":"espirros","pergunta":"Tem espirros frequentes ou coceira no nariz?","termos":["espirros","prurido nasal","coceira no nariz","alergia"],"grupo":"orl","tipo":"sintoma"},{"id":"otalgia","pergunta":"Tem dor de ouvido (otalgia)?","termos":["otalgia","dor de ouvido","dor no ouvido","otite"],"grupo":"orl","tipo":"sintoma"},{"id":"otorreia","pergunta":"Há secreção saindo do ouvido?","termos":["otorreia","secrecao no ouvido","pus no ouvido"],"grupo":"orl","tipo":"sintoma"},{"id":"dor_facial_seios","pergunta":"Tem dor/pressão na face (seios da face)?","termos":["dor facial","sinusal","sinusite","pressao na face","dor nos seios"],"grupo":"orl","tipo":"sintoma"},{"id":"rouquidao","pergunta":"Tem rouquidão ou alteração da voz?","termos":["rouquidao","disfonia","voz rouca"],"grupo":"orl","tipo":"sintoma"},{"id":"dor_toracica","pergunta":"Tem dor no peito (torácica)?","termos":["dor toracica","dor no peito","precordial","dor no torax"],"grupo":"cardio","tipo":"sintoma"},{"id":"dor_toracica_esforco","pergunta":"A dor no peito piora ao esforço e melhora ao repouso?","termos":["dor aos esforcos","angina","esforco fisico","claudicacao toracica"],"grupo":"cardio","tipo":"sintoma"},{"id":"palpitacoes","pergunta":"Tem palpitações (coração acelerado/disparado)?","termos":["palpitacoes","palpitacao","taquicardia","coracao acelerado","batedeira"],"grupo":"cardio","tipo":"sintoma"},{"id":"edema_mmii","pergunta":"Tem inchaço nas pernas/tornozelos (edema)?","termos":["edema","inchaco","incha","membros inferiores","pernas inchadas","tornozelo"],"grupo":"cardio","tipo":"sintoma"},{"id":"sincope","pergunta":"Teve desmaio ou quase desmaio (síncope)?","termos":["sincope","desmaio","lipotimia","perda de consciencia"],"grupo":"cardio","tipo":"sintoma"},{"id":"varizes","pergunta":"Tem varizes ou alteração da cor/pele das pernas?","termos":["varizes","insuficiencia venosa","veias dilatadas"],"grupo":"cardio","tipo":"sintoma"},{"id":"dor_abdominal","pergunta":"Tem dor na barriga (abdominal)?","termos":["dor abdominal","dor na barriga","abdome","abdominal","colica"],"grupo":"gastro","tipo":"sintoma"},{"id":"dor_epigastrica","pergunta":"A dor é na boca do estômago (epigástrio)?","termos":["epigastrica","epigastrio","boca do estomago","queimacao estomago"],"grupo":"gastro","tipo":"sintoma"},{"id":"pirose","pergunta":"Tem azia/queimação que sobe para o peito?","termos":["pirose","azia","queimacao","refluxo","regurgitacao"],"grupo":"gastro","tipo":"sintoma"},{"id":"nausea_vomito","pergunta":"Tem náusea ou vômitos?","termos":["nausea","enjoo","vomito","vomitos","emese"],"grupo":"gastro","tipo":"sintoma"},{"id":"diarreia","pergunta":"Tem diarreia (fezes amolecidas/líquidas)?","termos":["diarreia","fezes liquidas","evacuacoes liquidas","amolecid"],"grupo":"gastro","tipo":"sintoma"},{"id":"sangue_fezes","pergunta":"Há sangue ou muco nas fezes?","termos":["sangue nas fezes","disenteria","muco","melena","hematoquezia","fezes com sangue"],"grupo":"gastro","tipo":"sintoma"},{"id":"constipacao","pergunta":"Está com intestino preso (constipação)?","termos":["constipacao","intestino preso","obstipacao","prisao de ventre"],"grupo":"gastro","tipo":"sintoma"},{"id":"ictericia","pergunta":"Está com a pele/olhos amarelados (icterícia)?","termos":["ictericia","amarelado","amarelao","olhos amarelos"],"grupo":"gastro","tipo":"sintoma"},{"id":"disuria","pergunta":"Tem ardência ou dor ao urinar (disúria)?","termos":["disuria","ardencia ao urinar","ardencia para urinar","dor ao urinar","dor para urinar","arde ao urinar","arde para urinar","ardor urinar","queimacao ao urinar","queimacao para urinar","dor ao xixi"],"grupo":"urinario","tipo":"sintoma"},{"id":"polaciuria","pergunta":"Está urinando muitas vezes em pouca quantidade (polaciúria)?","termos":["polaciuria","urinar muitas vezes","frequencia urinaria","urgencia urinaria"],"grupo":"urinario","tipo":"sintoma"},{"id":"hematuria","pergunta":"Há sangue na urina (hematúria)?","termos":["hematuria","sangue na urina","urina com sangue"],"grupo":"urinario","tipo":"sintoma"},{"id":"dor_lombar_renal","pergunta":"Tem dor na região lombar/flanco (lateral das costas)?","termos":["dor lombar","flanco","regiao renal","punho-percussao","giordano","dor nas costas lateral"],"grupo":"urinario","tipo":"sintoma"},{"id":"corrimento_uretral","pergunta":"Há secreção/corrimento saindo da uretra (pênis)?","termos":["corrimento uretral","secrecao peniana","uretral","secrecao no penis"],"grupo":"urinario","tipo":"sintoma"},{"id":"corrimento_vaginal","pergunta":"Tem corrimento vaginal?","termos":["corrimento vaginal","corrimento","leucorreia","secrecao vaginal"],"grupo":"gineco","tipo":"sintoma"},{"id":"prurido_vulvar","pergunta":"Tem coceira na região genital (vulvar)?","termos":["prurido vulvar","coceira genital","prurido genital","coceira na vagina"],"grupo":"gineco","tipo":"sintoma"},{"id":"sangramento_vaginal","pergunta":"Tem sangramento vaginal fora do normal?","termos":["sangramento vaginal","sangramento uterino","metrorragia","sangramento anormal"],"grupo":"gineco","tipo":"sintoma"},{"id":"atraso_menstrual","pergunta":"Está com atraso menstrual?","termos":["atraso menstrual","amenorreia","menstruacao atrasada","atraso da menstruacao"],"grupo":"gineco","tipo":"sintoma","naoSe":["crianca","idoso"]},{"id":"dor_pelvica","pergunta":"Tem dor pélvica (baixo ventre)?","termos":["dor pelvica","baixo ventre","dor no pe da barriga","dismenorreia"],"grupo":"gineco","tipo":"sintoma"},{"id":"lesao_genital","pergunta":"Há ferida, úlcera ou verruga na região genital?","termos":["ulcera genital","ferida genital","lesao genital","verruga genital","condiloma"],"grupo":"gineco","tipo":"sintoma"},{"id":"gestante","pergunta":"A paciente está grávida ou com suspeita de gravidez?","termos":["gestante","gravida","gestacao","gravidez","pre-natal"],"grupo":"obst","tipo":"fator","naoSe":["crianca","idoso"]},{"id":"lesao_pele","pergunta":"Tem lesão/mancha na pele?","termos":["lesao de pele","lesao cutanea","mancha na pele","dermatose","lesao na pele"],"grupo":"pele","tipo":"sintoma"},{"id":"prurido","pergunta":"Tem coceira (prurido)?","termos":["prurido","coceira","pruriginoso","cocando"],"grupo":"pele","tipo":"sintoma"},{"id":"exantema","pergunta":"Tem manchas vermelhas espalhadas pelo corpo (exantema)?","termos":["exantema","rash","manchas vermelhas","eritema difuso"],"grupo":"pele","tipo":"sintoma"},{"id":"vesiculas","pergunta":"Há bolhas ou vesículas na pele?","termos":["vesicula","bolha","vesiculas","bolhas","herpes"],"grupo":"pele","tipo":"sintoma"},{"id":"pustulas","pergunta":"Há lesões com pus (pústulas) ou pele quente e vermelha?","termos":["pustula","pus","abscesso","celulite","eritema quente","secrecao purulenta"],"grupo":"pele","tipo":"sintoma"},{"id":"descamacao","pergunta":"A lesão descama ou é circular com bordas (anel)?","termos":["descamacao","descama","micose","tinea","dermatofito","bordas elevadas"],"grupo":"pele","tipo":"sintoma"},{"id":"ferida_ulcera","pergunta":"Há ferida que não cicatriza ou úlcera?","termos":["ferida","ulcera","lesao que nao cicatriza","ulceracao"],"grupo":"pele","tipo":"sintoma"},{"id":"urticaria","pergunta":"Tem placas que coçam e somem/mudam de lugar (urticária)?","termos":["urticaria","placas urticariformes","vergoes","alergia cutanea"],"grupo":"pele","tipo":"sintoma"},{"id":"picada_mordida","pergunta":"Houve picada de inseto, mordedura de animal ou ferroada?","termos":["picada","mordedura","mordida","ferroada","animal peconhento","carrapato"],"grupo":"pele","tipo":"fator"},{"id":"cefaleia","pergunta":"Tem dor de cabeça (cefaleia)?","termos":["cefaleia","dor de cabeca","enxaqueca","cefaleias"],"grupo":"neuro","tipo":"sintoma"},{"id":"cefaleia_intensa","pergunta":"A dor de cabeça é a pior da vida ou de início súbito e muito forte?","termos":["pior cefaleia","cefaleia intensa","subita intensa","thunderclap","explosao"],"grupo":"neuro","tipo":"sintoma"},{"id":"tontura_vertigem","pergunta":"Tem tontura ou vertigem (sensação de rodar)?","termos":["tontura","vertigem","tonteira","desequilibrio","sensacao de rodar"],"grupo":"neuro","tipo":"sintoma"},{"id":"deficit_focal","pergunta":"Há perda de força, dormência ou dificuldade para falar de um lado?","termos":["deficit","paresia","hemiparesia","disartria","fraqueza de um lado","desvio de rima","afasia"],"grupo":"neuro","tipo":"sintoma"},{"id":"parestesia","pergunta":"Tem formigamento ou dormência?","termos":["parestesia","formigamento","dormencia","adormecimento"],"grupo":"neuro","tipo":"sintoma"},{"id":"convulsao","pergunta":"Teve convulsão ou crise?","termos":["convulsao","crise convulsiva","epilepsia","abalos"],"grupo":"neuro","tipo":"sintoma"},{"id":"rigidez_nuca","pergunta":"Tem rigidez de nuca (dificuldade/dor para encostar o queixo no peito)?","termos":["rigidez de nuca","rigidez nucal","meningismo","sinal de kernig"],"grupo":"neuro","tipo":"sintoma"},{"id":"olho_vermelho","pergunta":"Está com o olho vermelho?","termos":["olho vermelho","hiperemia ocular","conjuntiva vermelha","conjuntivite"],"grupo":"olho","tipo":"sintoma"},{"id":"secrecao_ocular","pergunta":"Há secreção/remela nos olhos?","termos":["secrecao ocular","remela","secrecao nos olhos","olho grudado"],"grupo":"olho","tipo":"sintoma"},{"id":"dor_ocular","pergunta":"Tem dor no olho ou baixa da visão?","termos":["dor ocular","dor no olho","baixa visao","reducao da visao","visao borrada"],"grupo":"olho","tipo":"sintoma"},{"id":"prurido_ocular","pergunta":"Os olhos coçam (prurido ocular)?","termos":["prurido ocular","coceira nos olhos","olhos cocando"],"grupo":"olho","tipo":"sintoma"},{"id":"dor_articular","pergunta":"Tem dor nas articulações (juntas)?","termos":["dor articular","artralgia","dor nas juntas","artrite"],"grupo":"osteo","tipo":"sintoma"},{"id":"edema_articular","pergunta":"Há inchaço/calor/vermelhidão em alguma articulação?","termos":["edema articular","articulacao inchada","artrite","calor articular","junta inchada"],"grupo":"osteo","tipo":"sintoma"},{"id":"lombalgia","pergunta":"Tem dor lombar (parte de baixo das costas)?","termos":["lombalgia","dor lombar","dor nas costas","dor na coluna"],"grupo":"osteo","tipo":"sintoma"},{"id":"cervicalgia","pergunta":"Tem dor no pescoço (cervical)?","termos":["cervicalgia","dor cervical","dor no pescoco","torcicolo"],"grupo":"osteo","tipo":"sintoma"},{"id":"trauma","pergunta":"Houve trauma/pancada/queda no local?","termos":["trauma","pancada","queda","entorse","torceu","contusao"],"grupo":"osteo","tipo":"fator"},{"id":"dor_muscular","pergunta":"Tem dor muscular pelo corpo (mialgia)?","termos":["mialgia","dor muscular","dor no corpo","dores musculares"],"grupo":"osteo","tipo":"sintoma"},{"id":"humor_deprimido","pergunta":"Anda triste, desanimada ou sem vontade na maior parte do tempo?","termos":["tristeza","humor deprimido","depressao","desanimo","sem vontade","anedonia"],"grupo":"mental","tipo":"sintoma"},{"id":"ansiedade","pergunta":"Tem ansiedade, preocupação excessiva ou tensão?","termos":["ansiedade","preocupacao excessiva","nervosismo","tensao","panico","angustia"],"grupo":"mental","tipo":"sintoma"},{"id":"insonia","pergunta":"Tem dificuldade para dormir (insônia)?","termos":["insonia","dificuldade para dormir","nao dorme","sono ruim"],"grupo":"mental","tipo":"sintoma"},{"id":"ideacao_suicida","pergunta":"Tem pensamentos de se machucar ou de morte?","termos":["ideacao suicida","pensamento de morte","autolesao","suicidio","vontade de morrer"],"grupo":"mental","tipo":"sintoma"},{"id":"uso_substancias","pergunta":"Faz uso de álcool ou outras drogas de forma preocupante?","termos":["alcool","etilismo","drogas","substancias","tabagismo","dependencia"],"grupo":"mental","tipo":"fator"},{"id":"poliuria_polidipsia","pergunta":"Está urinando e bebendo água em excesso?","termos":["poliuria","polidipsia","muita sede","urinando muito","sede excessiva"],"grupo":"metab","tipo":"sintoma"},{"id":"hiperglicemia_conhecida","pergunta":"Tem diabetes ou glicemia descontrolada?","termos":["diabetes","hiperglicemia","glicemia alta","diabetico","glicada"],"grupo":"metab","tipo":"fator"},{"id":"hipertensao_conhecida","pergunta":"Tem hipertensão (pressão alta)?","termos":["hipertensao","pressao alta","hipertenso","has"],"grupo":"metab","tipo":"fator"},{"id":"crianca","pergunta":"O paciente é criança/lactente?","termos":["crianca","lactente","pediatria","bebe","recem-nascido","puericultura"],"grupo":"contexto","tipo":"fator","naoSe":["idoso","gestante"]},{"id":"idoso","pergunta":"O paciente é idoso (≥ 60 anos)?","termos":["idoso","idosa","terceira idade","geronto"],"grupo":"contexto","tipo":"fator","naoSe":["crianca"]},{"id":"exposicao_sexual","pergunta":"Houve relação sexual desprotegida ou exposição de risco?","termos":["relacao desprotegida","exposicao sexual","sexo sem preservativo","ist","parceria sexual"],"grupo":"infecto","tipo":"fator","naoSe":["crianca"]},{"id":"contato_caso","pergunta":"Teve contato com pessoa doente (mesmos sintomas) ou caso confirmado?","termos":["contato com caso","contactante","contato domiciliar","comunicante"],"grupo":"infecto","tipo":"fator"},{"id":"viagem","pergunta":"Viajou recentemente para área de risco?","termos":["viagem","area endemica","zona rural","mata","area de risco"],"grupo":"infecto","tipo":"fator"}];
 var OPORTUNISTICO = {"versao":1,"fonte":"Cuidado oportunístico: registros de rotina sugeridos por perfil do paciente (aproveitar a consulta).","perfis":[{"id":"crianca","label":"Criança","registros":["rot-puericultura-semiologia-pediátrica","puericultura-calendario-vacinal-pni-sbim","rot-puericultura-suplementação-ferro-vitamina-a"]},{"id":"gestante","label":"Gestante","registros":["pn-primeira-consulta-até-12s","pn-suplementação-prenatal","imunização-gestante-pni"]},{"id":"idoso","label":"Pessoa idosa (≥ 60 anos)","registros":["avaliação-multidimensional-idoso-aga-ivcf20","declinio-cognitivo-demencia-rastreio-idoso","quedas-idoso-avaliação-prevenção","imunização-adulto-idoso-pni"]},{"id":"mulher","label":"Mulher adulta","registros":["rot-mulher-consulta-rotina-geral","rot-citopatologico-pccu","rastreamento-cancer-mama"]},{"id":"homem","label":"Homem adulto","registros":["homem-rastreamento-preventivo-rotina","homem-saude-sexual-reprodutiva-ist","homem-rastreio-saude-mental-fluxo-aps"]}],"excluirDiagnostico":["avaliação-multidimensional-idoso-aga-ivcf20","rot-mulher-consulta-rotina-geral","rot-mulher-adolescencia-10-19","rot-mulher-adultas-40-49","rot-mulher-adultas-jovens-20-39","rot-climaterio-menopausa-50-mais","pre-concepcional-rotina","homem-rastreamento-preventivo-rotina","homem-idoso-60-mais-hpb-rastreio","homem-saude-sexual-reprodutiva-ist","imunização-adulto-idoso-pni","imunização-gestante-pni"]};
-var NOVIDADES = {"titulo":"Novidades de setembro e outubro de 2026","publicadoEm":"2026-10-11","diasVisivel":20,"resumo":"Nova calculadora de hidratação oral para a dengue. Todo o conteúdo foi revisado com as fontes oficiais vigentes (Ministério da Saúde, OMS, Anvisa e Cofen), e entraram 40 situações novas.","secoes":[{"titulo":"Ferramenta nova","itens":[{"texto":"Calculadora de hidratação na dengue: informe o peso e veja o volume de líquidos por dia (adulto e criança), com SRO, líquidos caseiros e o que oferecer nas primeiras 4 a 6 horas.","acao":"hidratacao"}]},{"titulo":"Mudanças de conduta que merecem atenção","itens":[{"texto":"Calendário de vacinação 2026: pólio só com a VIP, meningocócica ACWY aos 12 meses e aos 11 anos, VPC20 e prazos maiores para o rotavírus.","id":"puericultura-calendario-vacinal-pni-sbim"},{"texto":"Vacinas da gestante: VSR a partir de 28 semanas, uma dose de COVID-19 em cada gestação e dTpa a partir de 20 semanas.","id":"imunização-gestante-pni"},{"texto":"Ácido fólico na gestação: 0,4 mg por dia (5 mg só no alto risco). No pós-parto, só o sulfato ferroso.","id":"pn-suplementação-prenatal"},{"texto":"AAS para prevenir pré-eclâmpsia: 100 mg à noite, a partir de 12 semanas, suspenso com 36 semanas.","id":"pn-síndromes-hipertensivas"},{"texto":"Toxoplasmose na gestação: IgM reagente inicia a espiramicina (1 g de 8/8 h) no mesmo dia.","id":"pn-interp-toxoplasmose"},{"texto":"HIV: dois testes rápidos reagentes, de fabricantes diferentes, fecham o diagnóstico, e o tratamento começa no mesmo dia ou em até 7 dias. O dolutegravir pode ser usado em qualquer fase da gestação.","id":"hiv-aids-diagnóstico-em-consulta"},{"texto":"Gonorreia: esquema único, ceftriaxona + azitromicina. O ciprofloxacino não é mais usado.","id":"gonorreia"},{"texto":"Dengue grupos C e D: a hidratação venosa começa na UBS e continua no transporte.","id":"dengue-grupo-c-d"},{"texto":"Raiva: se o cão ou gato pode ser observado e está sem sinais de raiva, observar por 10 dias sem iniciar a vacina, mesmo em acidente grave. Vacinar só se o animal adoecer, morrer ou desaparecer.","id":"atendimento-antirrabico-grave"},{"texto":"Urgência hipertensiva: não baixar a pressão às pressas. Captopril só por decisão médica.","id":"crise-hipertensiva-leve-moderada"},{"texto":"Violência contra a mulher: comunicação à autoridade policial em até 24 horas (Lei 13.931/2019) e profilaxias da violência sexual revisadas.","id":"violencia-contra-mulher-sexual-soap"},{"texto":"Laqueadura e vasectomia: a partir de 21 anos ou com 2 filhos vivos, sem consentimento do cônjuge (Lei 14.443/2022).","id":"pf-laqueadura-tubaria"},{"texto":"Tuberculose: doses do esquema por faixa de peso revisadas.","id":"tb-tratamento"},{"texto":"Hanseníase: PQT-U também no paucibacilar e dose infantil de 30 a 50 kg.","id":"hanseniase-tratamento-pqt"},{"texto":"Sulfato ferroso em gotas para criança: prescrever em mg e mL, porque o número de gotas por mL muda conforme o frasco.","id":"rot-puericultura-suplementação-ferro-vitamina-a"}]},{"titulo":"Etiquetas dos medicamentos","itens":[{"texto":"As etiquetas ✅ 🟢 ⚠️ agora levam em conta a forma, a dose e a via: remédio injetável nunca aparece como isento, e o ibuprofeno só é isento até 400 mg.","acao":"legenda"},{"texto":"Novo selo ⛔ Não usar neste quadro, nos remédios que não devem ser usados naquela situação (por exemplo, AINE e AAS na dengue).","acao":"legenda"}]},{"titulo":"Situações novas (40)","grupos":[{"titulo":"Urgências e intoxicações","itens":[{"texto":"Acidente por escorpião","id":"acidente-escorpionico"},{"texto":"Acidente por serpente","id":"acidente-ofidico"},{"texto":"Acidentes por aranha e taturana","id":"acidente-aranha-e-taturana"},{"texto":"Intoxicação por agrotóxico","id":"intoxicacao-agrotoxico"},{"texto":"Olho vermelho doloroso e queimadura química","id":"olho-vermelho-doloroso-queimadura-quimica"}]},{"titulo":"Doenças infecciosas","itens":[{"texto":"Febre do Oropouche","id":"febre-do-oropouche"},{"texto":"Caxumba","id":"caxumba-parotidite"},{"texto":"Febre maculosa","id":"febre-maculosa"},{"texto":"Doença de Chagas aguda","id":"doenca-de-chagas-aguda"},{"texto":"Hantavirose","id":"hantavirose"},{"texto":"Esporotricose","id":"esporotricose-humana"},{"texto":"Leishmaniose","id":"leishmaniose-tegumentar-visceral"},{"texto":"Mpox","id":"mpox"},{"texto":"Herpes-zóster e varicela","id":"herpes-zoster-varicela"}]},{"titulo":"IST e saúde sexual","itens":[{"texto":"Corrimento uretral no homem","id":"corrimento-uretral-masculino"},{"texto":"Úlcera genital","id":"ulcera-genital-abordagem-sindromica"},{"texto":"Proctite após sexo anal","id":"proctite-ist-apos-sexo-anal"},{"texto":"Corrimento vaginal","id":"corrimento-vaginal-abordagem-sindromica"},{"texto":"Queixas genitais do homem","id":"queixas-genitais-homem"},{"texto":"Doxi-PEP","id":"doxi-pep-ist-bacterianas"},{"texto":"Contracepção de emergência","id":"contracepcao-de-emergencia"},{"texto":"Implante contraceptivo","id":"pf-implante-etonogestrel"}]},{"titulo":"Saúde mental","itens":[{"texto":"Risco de suicídio e autolesão","id":"risco-tentativa-suicidio"},{"texto":"Primeiro episódio psicótico","id":"primeiro-episodio-psicotico"}]},{"titulo":"Gestação","itens":[{"texto":"Pré-natal do parceiro","id":"pn-prenatal-do-parceiro"},{"texto":"Perda gestacional e luto","id":"pn-perda-gestacional-luto-perinatal"},{"texto":"Gestação na adolescência","id":"pn-gestacao-na-adolescencia"},{"texto":"Gestante que usa tabaco, álcool ou drogas","id":"pn-gestante-tabaco-alcool-drogas"}]},{"titulo":"Criança","itens":[{"texto":"Tosse ou dificuldade para respirar (AIDPI)","id":"crianca-tosse-dificuldade-respirar-aidpi"},{"texto":"Criança fora da curva de peso","id":"puericultura-crianca-fora-da-curva"},{"texto":"Sinais de alerta de autismo (M-CHAT)","id":"puericultura-sinais-alerta-autismo-mchat"}]},{"titulo":"Doenças crônicas, pessoa idosa e trabalho","itens":[{"texto":"Fibrilação atrial e anticoagulação","id":"fibrilacao-atrial-anticoagulado-aps"},{"texto":"Pré-diabetes","id":"pre-diabetes-aps"},{"texto":"Aplicação de insulina","id":"aplicacao-insulina-tecnica-aps"},{"texto":"Benzodiazepínico e polifarmácia no idoso","id":"benzodiazepinico-polifarmacia-idoso"},{"texto":"Cuidados paliativos","id":"cuidados-paliativos-aps"},{"texto":"Saúde do trabalhador","id":"saude-trabalhador-aps"}]},{"titulo":"Outras","itens":[{"texto":"Nódulo ou alteração na mama","id":"nodulo-alteracao-mama"},{"texto":"Doença celíaca","id":"doenca-celiaca-suspeita"},{"texto":"Evento adverso pós-vacina (ESAVI)","id":"imunizacao-esavi-evento-pos-vacina"}]}]}]};
+var NOVIDADES = {"titulo":"Novidades de dezembro de 2026","publicadoEm":"2026-12-08","diasVisivel":20,"resumo":"Calculadoras de IMC e de idade gestacional e cinco escalas de consulta (PHQ-9, GDS-15, AUDIT-3, Katz e quedas), com o texto pronto para o prontuário. E o app agora abre direto, sem a tela de aceite.","secoes":[{"titulo":"Ferramentas novas","itens":[{"texto":"Calculadoras: IMC com as faixas do SISVAN (adulto e pessoa idosa) e idade gestacional e DPP pela DUM ou pela USG.","acao":"calculadoras"},{"texto":"Escalas de consulta: PHQ-9 (versão do Ministério da Saúde), GDS-15, AUDIT-3, escala de Katz e o check-up de quedas da Caderneta da Pessoa Idosa.","acao":"calculadoras"}]},{"titulo":"Onde aparecem os botões","itens":[{"texto":"Avaliação multidimensional da pessoa idosa: IMC, Katz, GDS-15 e quedas.","id":"avaliação-multidimensional-idoso-aga-ivcf20"},{"texto":"Primeira consulta de pré-natal: idade gestacional, DPP e IMC.","id":"pn-primeira-consulta-até-12s"},{"texto":"Depressão leve a moderada: PHQ-9.","id":"depressão-leve-moderada"},{"texto":"Uso nocivo de álcool: AUDIT-3.","id":"uso-nocivo-alcool-audit-intervenção-breve"}]},{"titulo":"Mudança no app","itens":[{"texto":"O app abre direto na página inicial, sem a tela de aceite dos termos. O aviso de apoio à decisão continua no rodapé de toda tela e no Aviso Legal."}]}]};
 var STATS = {"total":434,"espontanea":215,"rotina":219};
 
 var norm = function(s){ return (s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase(); };
@@ -696,6 +708,7 @@ function novItemHTML(it){
   if(it.id && byId[it.id]) return '<a href="#" onclick="go(\'detail\',\''+it.id+'\');return false;">'+t+'</a>';
   if(it.acao==='legenda') return '<a href="#" onclick="go(\'legenda\');return false;">'+t+'</a>';
   if(it.acao==='hidratacao') return '<a href="#" onclick="go(\'hidratacao\');return false;">'+t+'</a>';
+  if(it.acao==='calculadoras') return '<a href="#" onclick="go(\'calculadoras\');return false;">'+t+'</a>';
   return t;
 }
 function novidadesHTML(agora){
@@ -729,7 +742,7 @@ function homeHTML(){
     '<div class="tile full tri" onclick="go(\'triagem\')"><div class="emo">&#128682;</div><div><h3>Triagem — Classificação de Risco</h3><p>Vermelho &middot; Amarelo &middot; Verde &middot; Azul</p></div></div>'+
     '<div class="tile ia full" onclick="go(\'assistente\')"><div class="emo">&#128269;</div><div><h3>Assistente de Caso</h3><p>Descreva o caso &rarr; condições prováveis com conduta consolidada (offline)</p></div></div>'+
     '<div class="tile hid full" onclick="go(\'hidratacao\')"><div class="emo">&#129380;</div><div><h3>Calculadora de hidratação — dengue</h3><p>Volume de líquidos por dia pelo peso (adulto e criança), com SRO e líquidos caseiros</p></div></div>'+
-    '<div class="tile calc full" onclick="go(\'calculadoras\')"><div class="emo">&#129518;</div><div><h3>Calculadoras</h3><p>IMC &middot; idade gestacional e data provável do parto</p></div></div>'+
+    '<div class="tile calc full" onclick="go(\'calculadoras\')"><div class="emo">&#129518;</div><div><h3>Calculadoras</h3><p>IMC &middot; idade gestacional e DPP &middot; escalas PHQ-9, GDS-15, AUDIT-3, Katz e quedas</p></div></div>'+
     editorTile+
   '</div>'+
   '<div class="quick">'+
@@ -1184,8 +1197,8 @@ function hidratacaoCalcular(){
   out.innerHTML=h;
 }
 
-// ===== Calculadoras: IMC e idade gestacional/DPP (08/12/2026) =====
-// Tela 'calculadoras': sem arg, a lista; com arg ('imc' ou 'ig'), a calculadora. state.de = o registro de onde veio.
+// ===== Calculadoras: IMC e idade gestacional/DPP (08/12/2026); as escalas de consulta ficam mais abaixo =====
+// Tela 'calculadoras': sem arg, a lista; com arg ('imc', 'ig' ou o id de uma escala de ESCALAS), a calculadora. state.de = o registro de onde veio.
 // IMC: pontos de corte do SISVAN (adulto, OMS: 18,5/25/30; idoso, Lipschitz 1994: até 22 baixo peso, mais de 22 e
 // menos de 27 adequado, 27 ou mais sobrepeso), com os graus de obesidade da OMS; classifica o valor ARREDONDADO a uma
 // casa (o que a tela mostra). Gestante e menor de 20 anos não se classificam por faixa fixa: o app manda à curva.
@@ -1194,12 +1207,23 @@ function hidratacaoCalcular(){
 var CALCULADORAS=[
   {id:'imc', emo:'&#9878;&#65039;', titulo:'IMC — índice de massa corporal', desc:'Peso e altura: o IMC e a faixa do SISVAN para o adulto e a pessoa idosa', botao:'Calcular o IMC', propria:true},
   {id:'ig', emo:'&#129328;', titulo:'Idade gestacional e data provável do parto', desc:'Pela DUM ou pela ultrassonografia: semanas, trimestre e DPP', botao:'Calcular a IG e a DPP', propria:true},
-  {id:'hidratacao', emo:'&#129380;', titulo:'Hidratação oral na dengue', desc:'Volume de líquidos por dia pelo peso, com SRO e líquidos caseiros', botao:'Calcular a hidratação'}
+  {id:'hidratacao', emo:'&#129380;', titulo:'Hidratação oral na dengue', desc:'Volume de líquidos por dia pelo peso, com SRO e líquidos caseiros', botao:'Calcular a hidratação'},
+  {id:'phq9', emo:'&#129504;', titulo:'PHQ-9 — rastreio de depressão', desc:'As 9 perguntas na versão do Ministério da Saúde (corte: 9 pontos), com o PHQ-2 e o alerta do item 9', botao:'Aplicar o PHQ-9', propria:true, escala:true},
+  {id:'gds', emo:'&#129491;', titulo:'GDS-15 — depressão na pessoa idosa', desc:'As 15 perguntas de Sim ou Não da Escala de Depressão Geriátrica, com a avaliação do MS', botao:'Aplicar a GDS-15', propria:true, escala:true},
+  {id:'audit', emo:'&#127866;', titulo:'AUDIT-3 (AUDIT-C) — uso de álcool', desc:'As 3 primeiras perguntas do AUDIT, com o corte do MS para mulher e para homem', botao:'Aplicar o AUDIT-3', propria:true, escala:true},
+  {id:'katz', emo:'&#128705;', titulo:'Escala de Katz — atividades básicas de vida diária', desc:'Banho, vestir-se, higiene pessoal, transferência, continência e alimentação', botao:'Aplicar a escala de Katz', propria:true, escala:true},
+  {id:'quedas', emo:'&#129455;', titulo:'Check-up de risco de quedas na pessoa idosa', desc:'As 12 perguntas da Caderneta da Pessoa Idosa, as dicas de prevenção e a avaliação do ambiente', botao:'Aplicar o check-up de quedas', propria:true, escala:true}
 ];
 // Registros que ganham o botão da calculadora (o _test_calculadoras.js confere que os ids existem).
 var CALC_NOS_REGISTROS={
   'obesidade-acompanhamento-aps':['imc'],
-  'avaliação-multidimensional-idoso-aga-ivcf20':['imc'],
+  'avaliação-multidimensional-idoso-aga-ivcf20':['imc','katz','gds','quedas'],
+  'quedas-idoso-avaliação-prevenção':['quedas'],
+  'declinio-cognitivo-demencia-rastreio-idoso':['katz','gds'],
+  'depressão-leve-moderada':['phq9'],
+  'homem-saude-mental-comportamental-depressão':['phq9'],
+  'homem-rastreio-saude-mental-fluxo-aps':['phq9','audit'],
+  'uso-nocivo-alcool-audit-intervenção-breve':['audit'],
   'pn-primeira-consulta-até-12s':['ig','imc'],
   'pn-segundo-trimestre-14-27s':['ig'],
   'pn-terceiro-trimestre-28s-ao-parto':['ig']
@@ -1264,10 +1288,11 @@ function calcCabecalho(titulo){
 function calculadorasHTML(){
   if(state.arg==='imc') return imcHTML();
   if(state.arg==='ig') return igHTML();
+  if(ESCALAS[state.arg]) return escalaHTML(state.arg);
   var h=calcCabecalho('&#129518; Calculadoras');
-  h+='<div class="tiles">'+CALCULADORAS.map(function(c){
-    return '<div class="tile full '+(c.id==='hidratacao'?'hid':'calc')+'" onclick="abrirCalc(\''+c.id+'\')"><div class="emo">'+c.emo+'</div><div><h3>'+esc(c.titulo)+'</h3><p>'+esc(c.desc)+'</p></div></div>';
-  }).join('')+'</div>';
+  function tile(c){ return '<div class="tile full '+(c.id==='hidratacao'?'hid':(c.escala?'esc':'calc'))+'" onclick="abrirCalc(\''+c.id+'\')"><div class="emo">'+c.emo+'</div><div><h3>'+esc(c.titulo)+'</h3><p>'+esc(c.desc)+'</p></div></div>'; }
+  h+='<div class="tiles">'+CALCULADORAS.filter(function(c){ return !c.escala; }).map(tile).join('')+'</div>';
+  h+='<h3 class="esc-grupo">Escalas de consulta</h3><div class="tiles">'+CALCULADORAS.filter(function(c){ return c.escala; }).map(tile).join('')+'</div>';
   h+='<div class="disc">Apoio à decisão: confira as medidas e as datas. As calculadoras não guardam nada; tudo fica só na tela.</div>';
   return h;
 }
@@ -1413,6 +1438,241 @@ function igCalcular(){
   h+='<div class="block"><h3>&#128221; Texto para o prontuário</h3><div class="hid-txt" id="ig_txt">'+esc(igTexto(c))+'</div><button class="btn" onclick="copyEl(\'ig_txt\')">&#128203; Copiar texto</button></div>';
   out.innerHTML=h;
 }
+
+// ===== Escalas de consulta (08/12/2026): PHQ-9, GDS-15, AUDIT-3, Katz e o check-up de quedas =====
+// O texto das perguntas é o LITERAL das fontes oficiais (nada traduzido aqui; não reescreva uma pergunta):
+// - PHQ-9 na versão de Santos et al., Cad Saúde Pública 2013 (Figura 1), a que o MS usa nas Linhas de Cuidado:
+//   respostas em DIAS e corte 9. A versão de respostas "vários dias / mais da metade dos dias" usa o corte 10;
+//   alguns registros antigos do app citam o 10 (são da outra versão).
+// - GDS-15, AUDIT-3 e Katz das Linhas de Cuidado do MS (Depressão no adulto; Transtornos por uso de álcool e de
+//   ansiedade no adulto; Pessoas com demência), com as interpretações de lá.
+// - Check-up de quedas e avaliação ambiental da Caderneta Brasileira da Pessoa Idosa (MS, 2026; CC BY-NC-SA 4.0,
+//   reprodução permitida citando a fonte).
+// Uma escala = dados em ESCALAS (itens, opções, avaliar); a tela é uma só (escalaHTML, escalaCalcular). escalaAvaliar
+// é PURA (os testes a chamam). Item com fora:true não entra na soma nem é exigido. As respostas ficam só na tela.
+var ESC_DIAS=[{r:'Nenhum dia',v:0},{r:'Menos de uma semana',v:1},{r:'Uma semana ou mais',v:2},{r:'Quase todos os dias',v:3}];
+function escSimNao(pontoNoSim){ return [{r:'Sim',v:pontoNoSim?1:0},{r:'Não',v:pontoNoSim?0:1}]; }
+function escPts(e,r){ var s=0; e.itens.forEach(function(it,i){ if(!it.fora) s+=it.op[r[i]].v; }); return s; }
+function escResp(e,r,i){ return (r[i]>=0&&r[i]<e.itens[i].op.length)?e.itens[i].op[r[i]].r:''; }
+var ESCALAS={
+  phq9:{
+    nome:'PHQ-9',
+    como:'Leia cada pergunta como está escrita e marque a resposta da pessoa. As respostas contam dias, nas últimas duas semanas.',
+    abertura:'Agora vamos falar sobre como o(a) sr.(a) tem se sentido nas últimas duas semanas.',
+    mostrarPontos:true,
+    itens:[
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) teve pouco interesse ou pouco prazer em fazer as coisas?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) se sentiu para baixo, deprimido(a) ou sem perspectiva?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) teve dificuldade para pegar no sono ou permanecer dormindo ou dormiu mais do que de costume?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) se sentiu cansado(a) ou com pouca energia?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) teve falta de apetite ou comeu demais?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) se sentiu mal consigo mesmo(a) ou achou que é um fracasso ou que decepcionou sua família ou a você mesmo(a)?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) teve dificuldade para se concentrar nas coisas (como ler o jornal ou ver televisão)?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) teve lentidão para se movimentar ou falar (a ponto das outras pessoas perceberem), ou ao contrário, esteve tão agitado(a) que você ficava andando de um lado para o outro mais do que de costume?', op:ESC_DIAS},
+      {t:'Nas últimas duas semanas, quantos dias o(a) sr.(a) pensou em se ferir de alguma maneira ou que seria melhor estar morto(a)?', op:ESC_DIAS},
+      {t:'Considerando as últimas duas semanas, os sintomas anteriores lhe causaram algum tipo de dificuldade para trabalhar ou estudar ou tomar conta das coisas em casa ou para se relacionar com as pessoas?', fora:true,
+        op:[{r:'Nenhuma dificuldade',v:0},{r:'Pouca dificuldade',v:1},{r:'Muita dificuldade',v:2},{r:'Extrema dificuldade',v:3}]}
+    ],
+    avaliar:function(e,r){
+      var pts=escPts(e,r), p2=e.itens[0].op[r[0]].v+e.itens[1].op[r[1]].v, i9=e.itens[8].op[r[8]].v, pos=pts>=9;
+      var c={pontos:pts, positivo:pos, phq2:p2, item9:i9, n:pts+' de 27 pontos', l:'PHQ-9, versão do Ministério da Saúde (corte: 9 pontos)',
+        cls:pos?'Rastreio positivo para episódio depressivo':'Rastreio negativo (abaixo de 9 pontos)', atencao:pos, blocos:[]};
+      if(i9>0) c.alarme={h:'Item 9 marcado: pensou em se ferir ou que seria melhor estar morto(a) ('+escResp(e,r,8).toLowerCase()+')',
+        itens:['Pergunte diretamente sobre ideação ou plano suicida.','Se possível, colete dados com familiares ou terceiros.','Avalie o risco de a pessoa vir a fazer uma tentativa e a intencionalidade suicida.'],
+        link:'risco-tentativa-suicidio'};
+      c.blocos.push(pos
+        ? {h:'Rastreio positivo', enc:true, t:'Pontuação de 9 ou mais indica rastreio positivo para episódio depressivo. O rastreio não é o diagnóstico: a confirmação é clínica, pelos critérios de episódio depressivo da CID-10, com o médico da equipe.', link:'depressão-leve-moderada'}
+        : {h:'Rastreio negativo', t:'Abaixo de 9 pontos o rastreio é negativo para episódio depressivo.'});
+      c.blocos.push({h:'Perguntas 1 e 2 (o PHQ-2): '+p2+(p2===1?' ponto':' pontos'), enc:p2>2, t:'No rastreio rápido do MS, o PHQ-2 acima de 2 pontos leva à avaliação médica.'});
+      c.blocos.push({h:'No acompanhamento', t:'Reaplique o PHQ-9 para avaliar objetivamente a redução dos sintomas. A versão do MS não traz faixas de gravidade: compare o total de uma consulta com o da anterior.'});
+      c.texto='PHQ-9 (versão do MS, corte 9): '+pts+'/27 pontos, rastreio '+(pos?'positivo':'negativo')+' para episódio depressivo. PHQ-2 (itens 1 e 2): '+p2+'. Item 9 (pensar em se ferir ou que seria melhor estar morto): '+escResp(e,r,8).toLowerCase()+'.'+
+        (escResp(e,r,9)?' Dificuldade causada pelos sintomas: '+escResp(e,r,9).toLowerCase()+'.':'');
+      return c;
+    },
+    depois:[{h:'Qual versão é esta', t:'É a versão validada no Brasil por Santos e colaboradores (2013), a que o Ministério da Saúde usa: as respostas contam dias e o corte é 9. A versão de respostas "vários dias" e "mais da metade dos dias" usa o corte 10; não misture as duas.'}],
+    fonte:'Fontes: Brasil. Ministério da Saúde. Linhas de Cuidado: Depressão no adulto (PHQ-2, PHQ-9 e planejamento terapêutico). Questionário: Santos IS et al. Sensibilidade e especificidade do Patient Health Questionnaire-9 (PHQ-9) entre adultos da população geral. Cad Saúde Pública 2013;29(8):1533-43 (Figura 1). PHQ © Pfizer Inc., reprodução sem necessidade de permissão.'
+  },
+  gds:{
+    nome:'GDS-15',
+    como:'Pergunte à pessoa idosa cada item e marque Sim ou Não, como ela responder. A soma é feita pelo app (1 ponto nas respostas que indicam humor deprimido).',
+    itens:[
+      {t:'Está satisfeito(a) com sua vida?', op:escSimNao(false)},
+      {t:'Interrompeu muitas de suas atividades?', op:escSimNao(true)},
+      {t:'Acha sua vida vazia?', op:escSimNao(true)},
+      {t:'Aborrece-se com frequência?', op:escSimNao(true)},
+      {t:'Sente-se bem com a vida na maior parte do tempo?', op:escSimNao(false)},
+      {t:'Teme que algo ruim lhe aconteça?', op:escSimNao(true)},
+      {t:'Sente-se alegre a maior parte do tempo?', op:escSimNao(false)},
+      {t:'Sente-se desamparado com frequência?', op:escSimNao(true)},
+      {t:'Prefere ficar em casa a sair e fazer coisas novas?', op:escSimNao(true)},
+      {t:'Acha que tem mais problemas de memória que outras pessoas?', op:escSimNao(true)},
+      {t:'Acha que é maravilhoso estar vivo(a)?', op:escSimNao(false)},
+      {t:'Sente-se inútil?', op:escSimNao(true)},
+      {t:'Sente-se cheio(a) de energia?', op:escSimNao(false)},
+      {t:'Sente-se sem esperança?', op:escSimNao(true)},
+      {t:'Acha que os outros têm mais sorte que você?', op:escSimNao(true)}
+    ],
+    avaliar:function(e,r){
+      var pts=escPts(e,r), k=pts<=5?0:(pts<=10?1:2);
+      var F=[{faixa:'0 a 5',nome:'Normal'},{faixa:'6 a 10',nome:'Depressão leve'},{faixa:'11 a 15',nome:'Depressão severa'}];
+      var c={pontos:pts, faixa:k, n:pts+' de 15 pontos', l:'GDS-15 (Escala de Depressão Geriátrica)', cls:F[k].nome, atencao:k>0,
+        faixas:{h:'Avaliação dos resultados (MS)', linhas:F, aqui:k}, blocos:[]};
+      if(k>0) c.blocos.push({h:'Escore elevado', enc:true, t:'Escores elevados sugerem encaminhamento para avaliação neuropsicológica específica (MS). A escala rastreia; o diagnóstico é clínico, com o médico da equipe.', link:'avaliação-multidimensional-idoso-aga-ivcf20'});
+      c.texto='GDS-15: '+pts+'/15 pontos ('+F[k].nome.toLowerCase()+', pela avaliação do MS: 0 a 5 normal, 6 a 10 depressão leve, 11 a 15 depressão severa).';
+      return c;
+    },
+    fonte:'Fonte: Brasil. Ministério da Saúde. Linhas de Cuidado: Escala de Depressão Geriátrica (GDS). J Psychiatr Res 1982-1983;17(1):37-49 e Arq Neuropsiquiatr 1999;57(2-B):421-426.'
+  },
+  audit:{
+    nome:'AUDIT-3',
+    como:'As 3 primeiras perguntas do AUDIT (a versão reduzida, também chamada AUDIT-C), para rastrear o uso de álcool. Marque o sexo: o corte do MS é diferente para mulher e para homem.',
+    extras:[{k:'sexo', rot:'Sexo', op:[['','Escolha'],['F','Mulher'],['M','Homem']]}],
+    mostrarPontos:true,
+    itens:[
+      {t:'Com que frequência você toma bebidas alcoólicas?', op:[{r:'Nunca',v:0},{r:'Mensalmente ou menos',v:1},{r:'De 2 a 4 vezes por mês',v:2},{r:'De 2 a 3 vezes por semana',v:3},{r:'4 ou mais vezes por semana',v:4}]},
+      {t:'Quando você bebe, quantas doses você consome normalmente?', op:[{r:'1 ou 2',v:0},{r:'3 ou 4',v:1},{r:'5 ou 6',v:2},{r:'7 a 9',v:3},{r:'10 ou mais',v:4}]},
+      {t:'Com que frequência você toma 5 ou mais doses de uma vez?', op:[{r:'Nunca',v:0},{r:'Menos de uma vez ao mês',v:1},{r:'Mensalmente',v:2},{r:'Semanalmente',v:3},{r:'Todos ou quase todos os dias',v:4}]}
+    ],
+    avaliar:function(e,r,x){
+      if(x.sexo!=='F'&&x.sexo!=='M') return {falta:'Marque o sexo: o corte do MS é acima de 3 pontos para mulheres e acima de 4 para homens.'};
+      var pts=escPts(e,r), corte=x.sexo==='M'?4:3, pos=pts>corte, quem=x.sexo==='M'?'homem':'mulher';
+      var c={pontos:pts, positivo:pos, n:pts+' de 12 pontos', l:'AUDIT-3 (AUDIT-C), corte para '+quem+': acima de '+corte,
+        cls:pos?'Acima do corte: encaminhar para avaliação médica':'Abaixo do corte', atencao:pos, blocos:[]};
+      c.blocos.push(pos
+        ? {h:'Acima do corte', enc:true, t:'Resultado acima de 3 pontos para mulheres e acima de 4 pontos para homens: encaminhar para avaliação médica (MS).', link:'uso-nocivo-alcool-audit-intervenção-breve'}
+        : {h:'Abaixo do corte', t:'O AUDIT-3 rastreia; o AUDIT completo tem 10 perguntas e mede o padrão de uso.', link:'uso-nocivo-alcool-audit-intervenção-breve'});
+      c.texto='AUDIT-3 (AUDIT-C): '+pts+'/12 pontos, '+(pos?'acima':'abaixo')+' do corte do MS para '+quem+' (acima de '+corte+' encaminha para avaliação médica).';
+      return c;
+    },
+    depois:[{h:'Na gestante', t:'Use o roteiro do pré-natal para tabaco, álcool e outras drogas.', link:'pn-gestante-tabaco-alcool-drogas'}],
+    fonte:'Fonte: Brasil. Ministério da Saúde. Linhas de Cuidado: Transtornos por uso de álcool no adulto e Transtornos de ansiedade no adulto (Teste AUDIT-3), adaptado de: Is the full version of the AUDIT really necessary? Study of the validity and internal construct of its abbreviated versions. Alcohol Clin Exp Res, 2010. AUDIT: Organização Mundial da Saúde.'
+  },
+  katz:{
+    nome:'Escala de Katz',
+    como:'Para cada uma das seis funções, marque se a pessoa é independente (Sim) ou não (Não). Avalia as atividades de vida diária hierarquicamente relacionadas.',
+    itens:[
+      {rot:'Banho', t:'Não recebe assistência ou somente recebe em uma parte do corpo', op:escSimNao(true)},
+      {rot:'Vestir-se', t:'Escolhe as roupas e se veste sem nenhuma ajuda, exceto para calçar sapatos', op:escSimNao(true)},
+      {rot:'Higiene pessoal', t:'Vai ao banheiro, usa-o, veste-se e retorna sem nenhuma assistência (pode usar bengala ou andador como apoio e usar comadre/urinol à noite)', op:escSimNao(true)},
+      {rot:'Transferência', t:'Consegue deitar e levantar de uma cama ou sentar e levantar de uma cadeira sem ajuda (pode usar bengala ou andador)', op:escSimNao(true)},
+      {rot:'Continência', t:'Tem autocontrole do intestino e da bexiga (sem “acidentes ocasionais”)', op:escSimNao(true)},
+      {rot:'Alimentação', t:'Alimenta-se sem ajuda, exceto para cortar carne ou passar manteiga no pão', op:escSimNao(true)}
+    ],
+    pergunta:'Independente?',
+    avaliar:function(e,r){
+      var ind=escPts(e,r), dep=[];
+      e.itens.forEach(function(it,i){ if(it.op[r[i]].v===0) dep.push(it.rot.toLowerCase()); });
+      var L=['Independente em todas as seis funções','Independente em cinco funções e dependente em uma função','Independente em quatro funções e dependente em duas funções','Independente em três funções e dependente em três funções','Independente em duas funções e dependente em quatro funções','Independente em uma função e dependente em cinco funções','Dependente em todas as seis funções'];
+      var c={independente:ind, n:'Independente em '+ind+' de 6', l:'Escala de Katz (atividades básicas de vida diária)', cls:L[6-ind], atencao:ind<6,
+        faixas:{h:'Interpretação da escala (MS)', linhas:L.map(function(x){ return {faixa:'',nome:x}; }), aqui:6-ind}, blocos:[]};
+      if(dep.length) c.blocos.push({h:'Dependente em', enc:true, t:dep.join(', ')+'. O declínio funcional inicia-se por tarefas mais complexas, como tomar banho, e progride até chegar ao nível de dependência completa, quando a pessoa necessita de ajuda até para se alimentar (MS). Registre e use no plano de cuidados.', link:'avaliação-multidimensional-idoso-aga-ivcf20'});
+      c.texto='Escala de Katz: '+L[6-ind].charAt(0).toLowerCase()+L[6-ind].slice(1)+(dep.length?' (dependente em: '+dep.join(', ')+')':'')+'.';
+      return c;
+    },
+    fonte:'Fonte: Brasil. Ministério da Saúde. Linhas de Cuidado: Pessoas com demência (diagnóstico precoce), Escala de Katz, de Avaliação funcional do idoso. São Paulo: IPGG-JEM, 2015.'
+  },
+  quedas:{
+    nome:'Check-up de quedas',
+    como:'As 12 perguntas da Caderneta Brasileira da Pessoa Idosa. A Caderneta orienta buscar avaliação e orientações em caso de resposta SIM para qualquer um dos itens.',
+    extras:[{k:'quem', rot:'Quem está preenchendo', op:[['','(opcional)'],['pessoa idosa','Pessoa idosa'],['amigo(a) ou familiar','Amigo(a)/familiar'],['profissional de saúde','Profissional de saúde']]}],
+    itens:[
+      {t:'Eu sofri quedas no ano passado.', op:escSimNao(true)},
+      {t:'Fui aconselhado(a) a usar bengala ou andador para me locomover.', op:escSimNao(true)},
+      {t:'Às vezes, eu me sinto instável ao andar.', op:escSimNao(true)},
+      {t:'Quando ando pela casa, seguro nos móveis.', op:escSimNao(true)},
+      {t:'Estou preocupado(a) com as quedas.', op:escSimNao(true)},
+      {t:'Preciso apoiar com as mãos para me levantar de uma cadeira.', op:escSimNao(true)},
+      {t:'Tenho dificuldade para subir no meio-fio.', op:escSimNao(true)},
+      {t:'Muitas vezes, tenho que sair depressa para o banheiro.', op:escSimNao(true)},
+      {t:'Perdi um pouco de sensibilidade nos pés.', op:escSimNao(true)},
+      {t:'Tomo remédios que às vezes me fazem sentir tonto(a) ou cansado(a).', op:escSimNao(true)},
+      {t:'Tomo remédios para dormir ou para melhorar o humor.', op:escSimNao(true)},
+      {t:'Muitas vezes eu me sinto triste ou deprimido(a).', op:escSimNao(true)}
+    ],
+    avaliar:function(e,r,x){
+      var sim=[]; e.itens.forEach(function(it,i){ if(it.op[r[i]].v===1) sim.push(i+1); });
+      var pos=sim.length>0;
+      var c={sim:sim.length, positivo:pos, n:sim.length+(sim.length===1?' resposta SIM':' respostas SIM'), l:'de 12 perguntas (check-up de quedas da Caderneta)',
+        cls:pos?'Pede avaliação do risco de quedas':'Nenhuma resposta SIM', atencao:pos, blocos:[]};
+      if(pos) c.blocos.push({h:'SIM nos itens '+sim.join(', '), enc:true, t:'Com SIM em qualquer item, a Caderneta orienta avaliação e orientações sobre o risco de quedas.', link:'quedas-idoso-avaliação-prevenção'});
+      c.texto='Check-up de risco de quedas (Caderneta da Pessoa Idosa'+(x.quem?', preenchido por '+x.quem:'')+'): '+(pos?'SIM em '+sim.length+' de 12 (itens '+sim.join(', ')+'); pede avaliação e orientação para prevenção de quedas.':'nenhuma resposta SIM nas 12 perguntas.');
+      return c;
+    },
+    depois:[
+      {h:'Dicas de prevenção da Caderneta (para conversar com a pessoa)', itens:[
+        'Fale! Sempre converse com profissionais de saúde na Unidade Básica de Saúde sobre as quedas e os tropeços, como, quando e onde ocorreram. Além disso, converse com os familiares e cuidadores(as) sobre suas quedas.',
+        'Movimente-se! Atividades que fortalecem as pernas e melhoram o equilíbrio podem diminuir o risco de ter quedas.',
+        'Veja! Verifique seus olhos. Faça pelo menos um exame de vista ao ano e atualize os óculos, conforme necessário.',
+        'Ande! Verifique seus pés. Peça a um profissional de saúde que verifique seus pés uma vez por ano, em busca de feridas, calosidades ou sensibilidade alterada. Esses cuidados são especialmente importantes se você tiver diabetes. Discuta sobre calçados adequados e mantenha boa higiene nos pés e nas unhas.',
+        'Busque a segurança da casa! A maioria das quedas acontece em casa. Se possível, adicione barras de apoio especialmente no banheiro. Certifique-se de que tenha bastante luz em toda a sua casa. Livre-se dos perigos, mantendo o chão livre e fixando os tapetes com fita adesiva.']},
+      {h:'Avaliação ambiental (na visita domiciliar)', t:'Esteja atento(a) à segurança do domicílio, pois a maioria das quedas ocorre dentro de casa. Itens da Caderneta para conferir (cada NÃO é um ponto para orientar):', itens:[
+        'Áreas com circulação livre de obstáculos',
+        'Presença de barras de apoio',
+        'Pisos uniformes e tapetes bem fixos',
+        'Iluminação: presença de iluminação suficiente para clarear todo o interior de cada cômodo, incluindo degraus; interruptores acessíveis na entrada dos cômodos',
+        'Banheiro: área do chuveiro com antiderrapante; presença de box com abertura fácil',
+        'Cozinha e quarto: armários na altura adequada ao alcance das mãos',
+        'Escada (se houver): piso antiderrapante; corrimão bem posicionado, firme e de ambos os lados']}
+    ],
+    fonte:'Fonte: Brasil. Ministério da Saúde. Caderneta Brasileira da Pessoa Idosa, 2026 (Identificando o risco de quedas: check-up para prevenção de quedas, traduzido e adaptado de CDC\'s National Center for Injury Prevention and Control e NCOA Center for Healthy Aging; Dicas de prevenção; Avaliação ambiental). Licença CC BY-NC-SA 4.0; reprodução permitida citando a fonte.'
+  }
+};
+function escalaAvaliar(id,resp,extra){
+  var e=ESCALAS[id]; if(!e) return {erro:'Escala desconhecida.'};
+  resp=resp||[]; var faltam=0, total=0;
+  e.itens.forEach(function(it,i){ if(it.fora) return; total++; if(!(resp[i]>=0&&resp[i]<it.op.length)) faltam++; });
+  if(faltam) return {faltam:faltam, total:total};
+  var r=e.itens.map(function(it,i){ return (resp[i]>=0&&resp[i]<it.op.length)?resp[i]:-1; });
+  var c=e.avaliar(e,r,extra||{}); c.total=total; return c;
+}
+function escalaHTML(id){
+  var e=ESCALAS[id], cal=calcDoId(id);
+  var h=calcCabecalho(cal.emo+' '+esc(e.nome));
+  h+='<div class="block"><div style="font-size:14px">'+esc(e.como)+'</div>';
+  if(e.extras) h+='<div class="ed-form">'+e.extras.map(function(x){
+    return '<label for="esc_x_'+x.k+'">'+esc(x.rot)+'</label><select id="esc_x_'+x.k+'" onchange="escalaCalcular()">'+x.op.map(function(o){ return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'; }).join('')+'</select>';
+  }).join('')+'</div>';
+  h+='</div>';
+  if(e.abertura) h+='<div class="esc-abertura">'+esc(e.abertura)+'</div>';
+  e.itens.forEach(function(it,i){
+    h+='<div class="esc-item" role="radiogroup" aria-labelledby="esc_q_'+i+'"><div class="esc-q" id="esc_q_'+i+'"><b>'+(i+1)+'.</b> '+(it.rot?'<b>'+esc(it.rot)+':</b> ':'')+esc(it.t)+(it.fora?' <span class="esc-nota">(não entra na soma)</span>':'')+'</div>'+
+      (e.pergunta?'<div class="esc-nota">'+esc(e.pergunta)+'</div>':'')+
+      '<div class="esc-op">'+it.op.map(function(o,j){ return '<label><input type="radio" name="esc_'+id+'_'+i+'" value="'+j+'" onchange="escalaCalcular()"> '+esc(o.r)+(e.mostrarPontos?' <span class="esc-pt">('+o.v+')</span>':'')+'</label>'; }).join('')+'</div></div>';
+  });
+  h+='<div id="esc_out">'+escalaResultadoHTML(escalaAvaliar(id,[],{}))+'</div>';
+  h+='<div class="detcalc"><button class="btn" onclick="escalaLimpar()">Limpar as respostas</button></div>';
+  (e.depois||[]).forEach(function(b){ h+=escBlocoHTML(b); });
+  h+='<div class="disc">Apoio à decisão: a escala rastreia ou mede, não fecha diagnóstico. Nada é guardado; as respostas ficam só na tela. '+esc(e.fonte)+'</div>';
+  return h;
+}
+function escBlocoHTML(b){
+  var lk=(b.link&&byId[b.link])?' <a href="#" onclick="abrirReg(\''+b.link+'\');return false;">Abrir o registro: '+esc(byId[b.link].titulo)+'</a>':'';
+  return '<div class="block'+(b.enc?' enc':'')+'"><h3>'+esc(b.h)+'</h3><div style="font-size:14px">'+(b.t?esc(b.t):'')+(b.itens?'<ul class="esc-lista">'+b.itens.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'')+lk+'</div></div>';
+}
+function escalaResultadoHTML(c){
+  if(c.erro) return '<div class="alarmbox"><div class="ab-h">'+esc(c.erro)+'</div></div>';
+  if(c.faltam) return '<div class="esc-prog">'+(c.faltam===c.total?'Responda as '+c.total+' perguntas para ver o resultado.':'Faltam '+c.faltam+' de '+c.total+(c.faltam===1?' pergunta':' perguntas')+' para o resultado.')+'</div>';
+  if(c.falta) return '<div class="alarmbox"><div class="ab-h">'+esc(c.falta)+'</div></div>';
+  var h='<div class="hid-big"><div class="n">'+esc(c.n)+'</div><div class="l">'+esc(c.l)+'</div><div class="calc-cls'+(c.atencao?' atencao':'')+'">'+esc(c.cls)+'</div></div>';
+  if(c.alarme){
+    h+='<div class="alarmbox"><div class="ab-h">&#9888;&#65039; '+esc(c.alarme.h)+'</div><ul>'+c.alarme.itens.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
+      (c.alarme.link&&byId[c.alarme.link]?'<div class="ab-foot"><a href="#" onclick="abrirReg(\''+c.alarme.link+'\');return false;">Abrir o registro: '+esc(byId[c.alarme.link].titulo)+'</a></div>':'')+'</div>';
+  }
+  if(c.faixas) h+='<div class="block"><h3>'+esc(c.faixas.h)+'</h3><table class="calc-faixas">'+c.faixas.linhas.map(function(f,i){ return '<tr'+(i===c.faixas.aqui?' class="aqui"':'')+'>'+(f.faixa?'<td>'+esc(f.faixa)+'</td>':'')+'<td>'+esc(f.nome)+'</td></tr>'; }).join('')+'</table></div>';
+  (c.blocos||[]).forEach(function(b){ h+=escBlocoHTML(b); });
+  h+='<div class="block"><h3>&#128221; Texto para o prontuário</h3><div class="hid-txt" id="esc_txt">'+esc(c.texto)+'</div><button class="btn" onclick="copyEl(\'esc_txt\')">&#128203; Copiar texto</button></div>';
+  return h;
+}
+function escalaRespostas(id){
+  var e=ESCALAS[id];
+  return e.itens.map(function(it,i){ var els=document.getElementsByName('esc_'+id+'_'+i); for(var j=0;j<els.length;j++) if(els[j].checked) return +els[j].value; return -1; });
+}
+function escalaCalcular(){
+  var out=document.getElementById('esc_out'), id=state.arg, e=ESCALAS[id]; if(!out||!e) return;
+  var x={}; (e.extras||[]).forEach(function(k){ var el=document.getElementById('esc_x_'+k.k); x[k.k]=el?el.value:''; });
+  out.innerHTML=escalaResultadoHTML(escalaAvaliar(id,escalaRespostas(id),x));
+}
+function escalaLimpar(){ var id=state.arg; if(!ESCALAS[id]) return; abrirCalc(id,state.de); }
 
 // ===== Telas legais =====
 function ouvidoriaHTML(){
